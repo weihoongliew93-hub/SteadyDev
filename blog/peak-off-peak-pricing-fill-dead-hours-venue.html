@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-design="f">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Peak and Off-Peak Pricing for Courts and Studios | SteadyDevs</title>
+  <meta name="description" content="Full some evenings, half-empty the rest? How to set peak and off-peak prices from your own booking data to fill the dead hours.">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.svg">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html">
+  <meta property="og:title" content="Peak and Off-Peak Pricing for Courts and Studios">
+  <meta property="og:description" content="Full some evenings, half-empty the rest? How to set peak and off-peak prices from your own booking data to fill the dead hours.">
+  <meta property="og:image" content="https://steadydevs.com/images/blog/peak-off-peak-pricing-cover.png">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Peak and Off-Peak Pricing for Courts and Studios">
+  <meta name="twitter:description" content="Full some evenings, half-empty the rest? How to set peak and off-peak prices from your own booking data to fill the dead hours.">
+  <meta name="twitter:image" content="https://steadydevs.com/images/blog/peak-off-peak-pricing-cover.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html">
+  
+  <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../images/blog/peak-off-peak-pricing-cover.svg" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/f.css?v=ca0c2163">
+  <link rel="stylesheet" href="blog-styles.css?v=133092a1">
+  
+  <!-- Enhanced Article Schema (BlogPosting) with AI-friendly fields -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Peak and Off-Peak Pricing for Courts, Studios and Rooms: How to Fill the Dead Hours",
+    "alternativeHeadline": "Most venues are fully booked a few evenings a week and half-empty the rest of the time. Peak and off-peak pric",
+    "image": "https://steadydevs.com/images/blog/peak-off-peak-pricing-cover.png",
+    "datePublished": "2026-12-01T00:00:00+08:00",
+    "dateModified": "2026-12-01T00:00:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://steadydevs.com/images/SteadyDevsLogo.svg"
+      }
+    },
+    "description": "Full some evenings, half-empty the rest? How to set peak and off-peak prices from your own booking data to fill the dead hours.",
+    "articleSection": "Software Development",
+    "articleBody": "Most venues are fully booked a few evenings a week and half-empty the rest of the time. Peak and off-peak pricing is the simplest lever for evening that out—if you set it from your own booking data rather than a guess.",
+    "wordCount": 856,
+    "inLanguage": "en-MY",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Venue Booking"
+      },
+      {
+        "@type": "Thing",
+        "name": "Pricing"
+      },
+      {
+        "@type": "Thing",
+        "name": "Revenue"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "SoftwareApplication",
+        "name": ".NET Framework"
+      }
+    ],
+    "keywords": "venue booking, pricing, revenue, operations",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".blog-hero h1", ".blog-content h2", ".blog-content p"]
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will regular customers be upset by peak pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some may grumble at first, especially with a large jump. Small, clearly published surcharges applied consistently to everyone tend to be accepted—particularly when there's a cheaper off-peak option they can choose instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should weekends be peak all day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not necessarily. Many venues find weekend mornings are packed while weekend late afternoons are not. Let your booking data decide rather than assuming the whole day is busy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should we review our pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Look at the numbers monthly, but change prices less often—once a quarter is reasonable. School holidays, festive seasons and the weather all shift demand, so compare like with like."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is discounting off-peak slots just giving money away?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only if those slots would have been booked at full price anyway. If your data shows they are mostly empty, a discounted booking is extra revenue rather than lost revenue."
+        }
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Article Metadata -->
+  <meta property="article:published_time" content="2026-12-01T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-01T00:00:00+08:00">
+  <meta property="article:author" content="SteadyDevs">
+  <meta property="article:section" content="Software Development">
+  <meta property="article:tag" content="Venue Booking, Pricing, Revenue, Operations">
+  
+  <!-- Alternate Language Tags -->
+  <link rel="alternate" hreflang="en-my" href="https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html" />
+  <link rel="alternate" hreflang="en" href="https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html" />
+  
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5LRWB31H8T');
+    // Fetched after the page has loaded, so it never competes with the content; calls
+    // made before then wait in dataLayer and are sent when it arrives.
+    addEventListener('load', function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LRWB31H8T';
+      document.head.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <a class="f-skip" href="#main">Skip to content</a>
+  <div id="sd-site-nav"></div>
+  <script src="../assets/site-nav.js?v=10"></script>
+  <div id="sd-legacy-stubs" hidden><button id="menuToggle" type="button"></button><nav id="mainNav"></nav><div id="navOverlay"></div><div id="stickyCta"></div><button id="backToTop" type="button"></button></div>
+
+  <!-- Post header: the site's navy hero band (f.css), so posts match the rest of the site. -->
+  <section class="f-glow-top blog-hero">
+    <div class="f-container f-page-hero">
+      <nav class="f-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>Peak and Off-Peak Pricing for Courts, Studios and Rooms: How to Fill the Dead Hours</span>
+      </nav>
+      <h1 class="f-h1">Peak and Off-Peak Pricing for Courts, Studios and Rooms: How to Fill the Dead Hours</h1>
+      <p class="f-note">December 1, 2026 · 7 min read</p>
+    </div>
+  </section>
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://steadydevs.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://steadydevs.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Peak and Off-Peak Pricing for Courts, Studios and Rooms: How to Fill the Dead Hours",
+        "item": "https://steadydevs.com/blog/peak-off-peak-pricing-fill-dead-hours-venue.html"
+      }
+    ]
+  }
+  </script>
+
+  <div class="f-container blog-layout">
+    <!-- TOC toggle for narrower screens -->
+    <button type="button" class="toc-toggle-btn" id="tocToggle" aria-label="Show table of contents" aria-controls="blogToc">On this page</button>
+    
+    <!-- Table of Contents -->
+    <aside class="blog-toc" id="blogToc" style="display: none;">
+      <div class="blog-toc-title">On This Page</div>
+      <ul class="blog-toc-list" id="tocList"></ul>
+    </aside>
+    
+    <main class="blog-content" id="main">
+      <article>
+        <img src="../images/blog/peak-off-peak-pricing-cover.svg" alt="Cover graphic of a weekly booking heatmap with busy evening slots marked peak and quiet daytime slots marked off-peak" class="blog-hero-image" width="1200" height="630" fetchpriority="high" decoding="async">
+        <p>Ask any futsal centre, badminton hall, padel club or studio owner when they're busy and the answer is the same: weekday evenings and weekend mornings. Ask when they're quiet and it's also the same: weekday afternoons and late nights.</p>
+<p>The quiet hours cost almost as much to run as the busy ones. The lights, the rent and the staff are there either way. Every empty slot is revenue you can never get back—and every overbooked evening is a customer you turned away.</p>
+<p>Peak and off-peak pricing doesn't create demand from nowhere. What it does is move some of it: the flexible customers who would happily play at 3pm for less, and the regulars who will pay a little more for the 8pm slot they always want.</p>
+<h2>Start with your own numbers, not a hunch</h2>
+<p>Before changing any prices, look at what actually happens across your week. The most useful view is a simple grid: days across, hours down, each cell showing how often that slot is booked. Patterns jump out immediately.</p>
+<p>What you're looking for:</p>
+<ul><li><strong>Slots that are nearly always full.</strong> These are your peak candidates. If you regularly turn people away, you have room to charge more.</li><li><strong>Slots that are nearly always empty.</strong> These are your off-peak candidates. A discount here costs you little, because the alternative is usually nothing.</li><li><strong>The in-between slots.</strong> Leave these at the standard rate to start with.</li></ul>
+<p>We covered the measures worth tracking—including revenue per available hour—in <a href="venue-booking-numbers-owners-should-track.html">the five numbers every venue owner should know</a>.</p>
+<h2>Setting the rates</h2>
+<h3>Keep it simple</h3>
+<p>Two or three price levels are plenty. Customers need to understand your pricing at a glance; a grid with seven rates feels like a trap. A typical starting point is a standard rate, a peak surcharge for the busiest evenings and weekends, and optionally an off-peak rate for the quietest daytime hours.</p>
+<h3>Move in small steps</h3>
+<p>A modest peak surcharge is easier for regulars to accept than a large one, and it's easier to raise later than to walk back. Change one thing at a time and give it a month before judging the result—weekly patterns are noisy.</p>
+<h3>Price the slot, not the customer</h3>
+<p>The fairness of peak pricing comes from applying it to <em>when</em> you book, consistently, for everyone. Publish the times clearly on your booking page so nobody discovers the surcharge at checkout.</p>
+<div class="warning-box"><p><strong>Don't let the label and the price disagree.</strong> If your booking form says "peak" but staff then apply the rate by hand, mistakes and awkward conversations follow. The surcharge should be calculated automatically from the booked day and time.</p></div>
+<h2>Making off-peak slots attractive</h2>
+<p>A cheaper price on its own doesn't always fill an afternoon. It helps to think about who could actually come at that time:</p>
+<ul><li><strong>Shift workers, students and retirees</strong> are often free during weekday daytime.</li><li><strong>Coaches and academies</strong> may want regular block bookings for training sessions.</li><li><strong>Corporate groups</strong> sometimes look for weekday afternoon team activities.</li><li><strong>Regulars</strong> who play weekly may move to a quieter slot for a consistent saving.</li></ul>
+<p>Mention the off-peak rate wherever those people will see it—on the booking page, on your social channels, and to anyone you turn away for a full peak slot.</p>
+<h2>Measure whether it worked</h2>
+<p>After a month or two, compare against your starting grid:</p>
+<ol><li>Did off-peak utilisation go up?</li><li>Did peak slots stay full at the higher rate, or did customers drop away?</li><li>Did total revenue per available hour improve?</li></ol>
+<p>If peak slots are still turning people away, you have room to nudge the rate up. If they've started emptying, you've gone a little too far. Either way, you're now adjusting from evidence.</p>
+<h2>Doing this in SteadyDevs Venue Booking</h2>
+<p>If you run your bookings on WordPress, SteadyDevs Venue Booking lets you set peak days and rates per resource, and applies them automatically when the customer books—so the price on the form is the price they pay. Its utilisation reports include a weekday-by-hour busy grid, revenue per available hour and a peak versus off-peak comparison, which is exactly the before-and-after view described above.</p>
+
+          <div class="cta-box">
+            <h3>Try Peak Pricing on Your Own Venue</h3>
+            <p>SteadyDevs Venue Booking includes peak and off-peak pricing per resource and utilisation reports to show what it changed. Start a free 14-day trial—no credit card needed.</p>
+            <a href="https://steadydevs.com/venue-booking.html" class="f-btn f-btn--primary cta-button">See Venue Booking</a>
+          </div>
+
+          <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+              <div class="faq-item" data-faq-index="0">
+                <div class="faq-question">
+                  <span class="faq-question-text">Will regular customers be upset by peak pricing?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Some may grumble at first, especially with a large jump. Small, clearly published surcharges applied consistently to everyone tend to be accepted—particularly when there's a cheaper off-peak option they can choose instead.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="1">
+                <div class="faq-question">
+                  <span class="faq-question-text">Should weekends be peak all day?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Not necessarily. Many venues find weekend mornings are packed while weekend late afternoons are not. Let your booking data decide rather than assuming the whole day is busy.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="2">
+                <div class="faq-question">
+                  <span class="faq-question-text">How often should we review our pricing?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Look at the numbers monthly, but change prices less often—once a quarter is reasonable. School holidays, festive seasons and the weather all shift demand, so compare like with like.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="3">
+                <div class="faq-question">
+                  <span class="faq-question-text">Is discounting off-peak slots just giving money away?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Only if those slots would have been booked at full price anyway. If your data shows they are mostly empty, a discounted booking is extra revenue rather than lost revenue.</p>
+                </div>
+              </div>
+            
+          </div>
+
+        
+      <aside class="f-callout f-callout--tip blog-product-callout">
+        <span class="f-callout__label">Taking bookings for courts, rooms or studios?</span>
+        <p>SteadyDevs Venue Booking is a WordPress plugin with live availability, approvals, automatic reminders and online payment at booking, so double bookings and no-shows stop costing you. <a href="../venue-booking.html">See Venue Booking &rarr;</a></p>
+      </aside>
+      </article>
+      
+      
+    <div id="relatedArticles" data-current-post="peak-off-peak-pricing-fill-dead-hours-venue" data-current-tags='["Venue Booking","Pricing","Revenue","Operations"]'><section class="related-posts-section"><h2 class="related-posts-title">Continue reading</h2><div class="f-grid related-posts-grid"><a href="venue-booking-numbers-owners-should-track.html" class="f-card f-card--link related-card"><img src="../images/blog/venue-booking-numbers-cover.svg" alt="Cover graphic showing a venue booking calendar turning into simple business metrics" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">The Five Numbers Every Venue Owner Should Know (And Most Don't)</h3><p class="f-card__text">If your bookings live in a notebook or a WhatsApp thread, you know whether last month felt busy—but not which slots make...</p><div class="f-tags"><span class="f-tag">Venue Booking</span><span class="f-tag">Revenue</span></div><div class="f-card__foot related-card__foot"><span>7 min read</span><span>Read article →</span></div></a><a href="reduce-no-shows-venue-booking-deposits-reminders.html" class="f-card f-card--link related-card"><img src="../images/blog/reduce-no-shows-venue-cover.svg" alt="Cover graphic showing an empty booked venue slot beside a confirmed, paid booking" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">No-Shows Are Quietly Eating Your Venue's Margin: How to Cut Them Without Annoying Customers</h3><p class="f-card__text">An empty court at 8pm on a Saturday isn't a small loss—it's a peak slot you turned other customers away for. Here's why ...</p><div class="f-tags"><span class="f-tag">Venue Booking</span><span class="f-tag">Revenue</span></div><div class="f-card__foot related-card__foot"><span>8 min read</span><span>Read article →</span></div></a><a href="why-every-booking-needs-approval-venue-booking-plugin.html" class="f-card f-card--link related-card"><img src="../images/blog/approval-workflow-cover.svg" alt="Cover graphic of three booking requests marked pending, approved and rejected" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Nothing Is Confirmed Until You Say So: Why Every Booking Needs Approval</h3><p class="f-card__text">Some venue owners push back when they hear every booking in SteadyDevs Venue Booking needs their approval. Here's why we...</p><div class="f-tags"><span class="f-tag">Venue Booking</span><span class="f-tag">Operations</span></div><div class="f-card__foot related-card__foot"><span>6 min read</span><span>Read article →</span></div></a></div></section></div>
+    </main>
+  </div>
+
+  <section class="f-section--line f-glow-bottom">
+    <div class="f-container f-cta">
+      <h2 class="f-h2">Running into this in your own system?</h2>
+      <p>Tell us what's going on. A senior engineer will reply with a written assessment, at no cost.</p>
+      <div class="f-actions">
+        <a class="f-btn f-btn--primary f-btn--glow" href="../contact.html">Book a consultation</a>
+        <a class="f-btn f-btn--secondary" href="index.html">More articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ff">
+      <div class="f-container">
+        <div class="ff__grid">
+          <div class="ff__brand">
+            <a href="../index.html" class="fh__logo"><svg class="fh__mark" viewBox="1 5 23 30" aria-hidden="true" focusable="false"><rect class="sd-b1" x="2" y="24" width="10" height="10" rx="2"/><rect class="sd-b2" x="13" y="18" width="10" height="16" rx="2"/><rect class="sd-b3" x="2" y="12" width="10" height="10" rx="2"/><rect class="sd-b4" x="13" y="6" width="10" height="10" rx="2"/></svg>SteadyDevs</a>
+            <p>Software and engineering for systems Malaysian businesses can't afford to lose.</p>
+          </div>
+          <div class="ff__col">
+            <h2>Offerings</h2>
+            <ul>
+              <li><a href="../solutions.html">Engineering services</a></li>
+              <li><a href="../einvoice.html">EInvoice Platform</a></li>
+              <li><a href="../venue-booking.html">Venue Booking</a></li>
+              <li><a href="../steadypost.html">SteadyPost</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../portfolio.html">Case studies</a></li>
+              <li><a href="../blog/index.html">Blog</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>More</h2>
+            <ul>
+              <li><a href="../pricing-terms.html">Pricing terms</a></li>
+              <li><a href="../my-account.html">My account</a></li>
+              <li><a href="https://www.linkedin.com/company/steadydevs">LinkedIn</a></li><li><a href="https://www.instagram.com/steady_devs/">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Free tools</h2>
+            <ul>
+              <li><a href="../e-invoice-checker.html">Do I need to e-invoice?</a></li>
+              <li><a href="../msic-code-lookup.html">MSIC code lookup</a></li>
+              <li><a href="../microsoft-end-of-support-lookup.html">End-of-support lookup</a></li>
+              <li><a href="../legacy-system-risk-scorecard.html">Risk scorecard</a></li>
+              <li><a href="../free-tools.html">All free tools &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ff__base">
+          <span>&copy; 2026 Steady Devs Solutions · SSM 202603092285</span>
+          <span>Malaysia · Singapore</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // Generate Table of Contents
+    function generateTableOfContents() {
+      const content = document.querySelector('.blog-content article');
+      const headings = content.querySelectorAll('h2, h3');
+      const tocList = document.getElementById('tocList');
+      const tocContainer = document.getElementById('blogToc');
+      
+      if (headings.length === 0) {
+        return;
+      }
+      
+      // Add IDs to headings
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          heading.id = `heading-${index}`;
+        }
+      });
+      
+      // Build TOC
+      let tocHTML = '';
+      headings.forEach((heading) => {
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        const id = heading.id;
+        
+        tocHTML += `
+          <li class="blog-toc-item blog-toc-item-${level}">
+            <a href="#${id}" class="blog-toc-link" data-target="${id}">${text}</a>
+          </li>
+        `;
+      });
+      
+      tocList.innerHTML = tocHTML;
+      tocContainer.style.display = 'block';
+      
+      const tocToggleBtn = document.getElementById('tocToggle');
+      if (window.innerWidth < 1100) {
+        tocToggleBtn.style.display = 'block';
+      }
+      
+      // Smooth scrolling
+      const tocLinks = tocList.querySelectorAll('.blog-toc-link');
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth < 1100) {
+              tocContainer.classList.remove('toc-visible');
+            }
+          }
+        });
+      });
+      
+      setupScrollTracking(headings);
+    }
+    
+    function setupScrollTracking(headings) {
+      const tocLinks = document.querySelectorAll('.blog-toc-link');
+      const tocContainer = document.getElementById('blogToc');
+      
+      function updateActiveLink() {
+        const scrollPosition = window.scrollY + 120;
+        let currentHeading = null;
+        
+        headings.forEach((heading) => {
+          const headingTop = heading.offsetTop;
+          if (scrollPosition >= headingTop) {
+            currentHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => link.classList.remove('active'));
+        
+        if (currentHeading) {
+          const activeLink = document.querySelector(`[data-target="${currentHeading.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            
+            // Auto-scroll TOC to keep active link visible
+            const tocRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const tocScrollTop = tocContainer.scrollTop;
+            
+            // Check if active link is above visible area
+            if (linkRect.top < tocRect.top) {
+              tocContainer.scrollTop = tocScrollTop - (tocRect.top - linkRect.top) - 20;
+            }
+            // Check if active link is below visible area
+            else if (linkRect.bottom > tocRect.bottom) {
+              tocContainer.scrollTop = tocScrollTop + (linkRect.bottom - tocRect.bottom) + 20;
+            }
+          }
+        }
+      }
+      
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      
+      updateActiveLink();
+    }
+    
+    // FAQ Toggle
+    function setupFaqToggles() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+
+    navOverlay.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    
+    // Close mobile menu when a nav link is clicked
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+    
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // TOC Toggle for Mobile/Tablet
+    const tocToggleBtn = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('blogToc');
+    
+    if (tocToggleBtn) {
+      tocToggleBtn.addEventListener('click', () => {
+        tocContainer.classList.toggle('toc-visible');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 1100 && 
+            !tocContainer.contains(e.target) && 
+            !tocToggleBtn.contains(e.target) &&
+            tocContainer.classList.contains('toc-visible')) {
+          tocContainer.classList.remove('toc-visible');
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1100) {
+          tocToggleBtn.style.display = 'none';
+          tocContainer.classList.remove('toc-visible');
+        } else if (tocContainer.style.display === 'block') {
+          tocToggleBtn.style.display = 'block';
+        }
+      });
+    }
+    
+    // Initialize
+    generateTableOfContents();
+    setupFaqToggles();
+  </script>
+  
+  <!-- Dynamic Related Posts -->
+  <script src="related-posts.js"></script>
+</body>
+</html>
