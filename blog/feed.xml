@@ -8,13 +8,26 @@
     <link>https://steadydevs.com/blog/</link>
     <description>Expert insights on maintaining, stabilizing, and improving legacy .NET systems. Practical tips and real-world case studies from 11+ years of production experience.</description>
     <language>en-my</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="https://steadydevs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://steadydevs.com/images/SteadyDevsLogo.svg</url>
       <title>SteadyDevs Blog</title>
       <link>https://steadydevs.com/blog/</link>
     </image>
+
+    <item>
+      <title>SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System</title>
+      <link>https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html</link>
+      <description>Microsoft ended extended support for SQL Server 2016 in July 2026, and Windows Server 2016 follows in January 2027. Many older POS, ERP and in-house systems run on exactly this pair. Here's what actually changes, and how to choose between paying for extra updates, upgrading or migrating.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html</guid>
+      <dc:creator>SteadyDevs</dc:creator>
+      <category>Legacy Systems</category>
+      <category>SQL Server</category>
+      <category>Windows Server</category>
+      <category>Security</category>
+    </item>
 
     <item>
       <title>Peak and Off-Peak Pricing for Courts, Studios and Rooms: How to Fill the Dead Hours</title>

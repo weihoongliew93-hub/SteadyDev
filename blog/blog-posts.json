@@ -15390,7 +15390,7 @@
       "Security"
     ],
     "author": "SteadyDevs",
-    "published": false,
+    "published": true,
     "heroImage": "images/blog/server-2016-end-of-support-cover.svg",
     "heroImageAlt": "Cover graphic showing a timeline with SQL Server 2016 support ended in July 2026 and Windows Server 2016 ending in January 2027",
     "content": [

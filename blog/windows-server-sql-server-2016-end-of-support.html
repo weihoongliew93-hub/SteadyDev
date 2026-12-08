@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-design="f">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>SQL Server & Windows Server 2016 End of Support | SteadyDevs</title>
+  <meta name="description" content="SQL Server 2016 support ended July 2026; Windows Server 2016 follows January 2027. What changes for your system and how to choose your next step.">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.svg">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html">
+  <meta property="og:title" content="SQL Server &amp; Windows Server 2016 End of Support">
+  <meta property="og:description" content="SQL Server 2016 support ended July 2026; Windows Server 2016 follows January 2027. What changes for your system and how to choose your next step.">
+  <meta property="og:image" content="https://steadydevs.com/images/blog/server-2016-end-of-support-cover.png">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL Server &amp; Windows Server 2016 End of Support">
+  <meta name="twitter:description" content="SQL Server 2016 support ended July 2026; Windows Server 2016 follows January 2027. What changes for your system and how to choose your next step.">
+  <meta name="twitter:image" content="https://steadydevs.com/images/blog/server-2016-end-of-support-cover.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html">
+  
+  <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../images/blog/server-2016-end-of-support-cover.svg" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/f.css?v=ca0c2163">
+  <link rel="stylesheet" href="blog-styles.css?v=133092a1">
+  
+  <!-- Enhanced Article Schema (BlogPosting) with AI-friendly fields -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System",
+    "alternativeHeadline": "Microsoft ended extended support for SQL Server 2016 in July 2026, and Windows Server 2016 follows in January ",
+    "image": "https://steadydevs.com/images/blog/server-2016-end-of-support-cover.png",
+    "datePublished": "2026-12-08T00:00:00+08:00",
+    "dateModified": "2026-12-08T00:00:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://steadydevs.com/images/SteadyDevsLogo.svg"
+      }
+    },
+    "description": "SQL Server 2016 support ended July 2026; Windows Server 2016 follows January 2027. What changes for your system and how to choose your next step.",
+    "articleSection": "Legacy Systems Management",
+    "articleBody": "Microsoft ended extended support for SQL Server 2016 in July 2026, and Windows Server 2016 follows in January 2027. Many older POS, ERP and in-house systems run on exactly this pair. Here's what actually changes, and how to choose between paying for extra updates, upgrading or migrating.",
+    "wordCount": 966,
+    "inLanguage": "en-MY",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Legacy Systems"
+      },
+      {
+        "@type": "Thing",
+        "name": "SQL Server"
+      },
+      {
+        "@type": "Thing",
+        "name": "Windows Server"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "SoftwareApplication",
+        "name": ".NET Framework"
+      }
+    ],
+    "keywords": "legacy systems, sql server, windows server, security",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".blog-hero h1", ".blog-content h2", ".blog-content p"]
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will my system stop working when support ends?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The software keeps running normally. What stops is security patching and Microsoft support, so the risk grows gradually as new vulnerabilities are discovered and left unpatched."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I check which SQL Server version we're running?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your developer or IT provider can check in seconds by running SELECT @@VERSION against the database. Version 13.x is SQL Server 2016. For Windows, the \"About\" page in Settings shows the edition and version."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to keep running SQL Server 2016 if the server isn't on the internet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Safer, but not safe indefinitely. Attacks often start on a staff PC and move across the internal network. Network isolation reduces risk while you plan; it doesn't replace patching."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we skip straight from 2016 to the newest versions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often yes—SQL Server supports restoring older databases onto newer versions. The deciding factor is whether your application works on the newer platform, which is why testing on a copy of production data comes first."
+        }
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Article Metadata -->
+  <meta property="article:published_time" content="2026-12-08T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-08T00:00:00+08:00">
+  <meta property="article:author" content="SteadyDevs">
+  <meta property="article:section" content="Legacy Systems Management">
+  <meta property="article:tag" content="Legacy Systems, SQL Server, Windows Server, Security">
+  
+  <!-- Alternate Language Tags -->
+  <link rel="alternate" hreflang="en-my" href="https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html" />
+  <link rel="alternate" hreflang="en" href="https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html" />
+  
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5LRWB31H8T');
+    // Fetched after the page has loaded, so it never competes with the content; calls
+    // made before then wait in dataLayer and are sent when it arrives.
+    addEventListener('load', function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LRWB31H8T';
+      document.head.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <a class="f-skip" href="#main">Skip to content</a>
+  <div id="sd-site-nav"></div>
+  <script src="../assets/site-nav.js?v=10"></script>
+  <div id="sd-legacy-stubs" hidden><button id="menuToggle" type="button"></button><nav id="mainNav"></nav><div id="navOverlay"></div><div id="stickyCta"></div><button id="backToTop" type="button"></button></div>
+
+  <!-- Post header: the site's navy hero band (f.css), so posts match the rest of the site. -->
+  <section class="f-glow-top blog-hero">
+    <div class="f-container f-page-hero">
+      <nav class="f-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System</span>
+      </nav>
+      <h1 class="f-h1">SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System</h1>
+      <p class="f-note">December 8, 2026 · 8 min read</p>
+    </div>
+  </section>
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://steadydevs.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://steadydevs.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System",
+        "item": "https://steadydevs.com/blog/windows-server-sql-server-2016-end-of-support.html"
+      }
+    ]
+  }
+  </script>
+
+  <div class="f-container blog-layout">
+    <!-- TOC toggle for narrower screens -->
+    <button type="button" class="toc-toggle-btn" id="tocToggle" aria-label="Show table of contents" aria-controls="blogToc">On this page</button>
+    
+    <!-- Table of Contents -->
+    <aside class="blog-toc" id="blogToc" style="display: none;">
+      <div class="blog-toc-title">On This Page</div>
+      <ul class="blog-toc-list" id="tocList"></ul>
+    </aside>
+    
+    <main class="blog-content" id="main">
+      <article>
+        <img src="../images/blog/server-2016-end-of-support-cover.svg" alt="Cover graphic showing a timeline with SQL Server 2016 support ended in July 2026 and Windows Server 2016 ending in January 2027" class="blog-hero-image" width="1200" height="630" fetchpriority="high" decoding="async">
+        <p>A lot of business software built or installed between 2016 and 2019—point-of-sale back offices, ERP add-ons, in-house order systems—runs on the same foundation: Windows Server 2016 with SQL Server 2016 underneath.</p>
+<p>That foundation is now reaching the end of its supported life. <strong>SQL Server 2016 left extended support on 14 July 2026.</strong> <strong>Windows Server 2016 leaves extended support in January 2027.</strong> If your system sits on either, this post explains what that means in practice and how to decide what to do.</p>
+<h2>What "end of support" actually means</h2>
+<p>First, the reassuring part: nothing switches off. Your server will boot, your database will run, and your system will keep processing transactions the day after support ends, exactly as it did the day before.</p>
+<p>What stops is Microsoft's side of the arrangement:</p>
+<ul><li><strong>No more security updates</strong> for newly discovered vulnerabilities (unless you pay for Extended Security Updates—more on that below).</li><li><strong>No bug fixes</strong> and no technical support from Microsoft.</li><li><strong>Growing incompatibility</strong> as newer software, drivers, backup tools and security products drop support for older versions.</li></ul>
+<p>The risk doesn't arrive on the deadline. It grows over the following months, with each vulnerability that's found and never patched. For how this plays out across every Windows Server and SQL Server version, and how to check what you run, see <a href="windows-server-end-of-life-legacy-system-risk.html">our end-of-life guide</a>.</p>
+<div class="warning-box"><p><strong>The danger is the combination.</strong> An unpatched database server that is reachable from the internet, or shares a network with staff PCs that browse the web and open email, is a far more attractive target than one isolated on a locked-down internal network. Your real exposure depends as much on how the server is connected as on its version number.</p></div>
+<h2>Why it matters beyond security</h2>
+<h3>Compliance and customer requirements</h3>
+<p>Unsupported software can be hard to justify when a customer, auditor, insurer or card payment provider asks how you protect data. Under Malaysia's PDPA, businesses must take practical steps to protect personal data; running an unpatched database holding customer records makes that harder to demonstrate. We covered this in <a href="pdpa-compliance-legacy-system-malaysian-guide.html">our PDPA guide for legacy systems</a>.</p>
+<h3>Integrations quietly breaking</h3>
+<p>New integrations—e-invoicing connectors, payment gateways, cloud backup agents—increasingly assume modern TLS and recent database versions. Being two versions behind often shows up first as "the new connector won't install on our server."</p>
+<h2>Your three realistic options</h2>
+<h3>Option 1: Buy Extended Security Updates (ESU)</h3>
+<p>Microsoft sells Extended Security Updates for both products, giving you critical security patches for up to three more years, purchased one year at a time. This buys time, not a solution: there are no new features and no general bug fixes, and the price rises each year by design.</p>
+<p><strong>Good fit when:</strong> the system is stable, a replacement or upgrade is already planned, and you need a safe bridge while it happens. Check licensing requirements carefully—ESU eligibility depends on how your licences were bought.</p>
+<h3>Option 2: Upgrade in place</h3>
+<p>Move the database to a supported version of SQL Server and the operating system to a supported Windows Server, keeping the application itself. For many systems this is the most cost-effective route.</p>
+<p>The catch is the application on top. Older software sometimes depends on deprecated database features, specific drivers or compatibility settings. The upgrade needs to be tested against a full copy of production data before anyone touches the live server.</p>
+<div class="tip-box"><p><strong>Ask your vendor or developer one direct question:</strong> "Has this application been tested on SQL Server 2022 and Windows Server 2022 or later?" If nobody knows, that's the first piece of work—not the upgrade itself.</p></div>
+<h3>Option 3: Migrate or replace</h3>
+<p>If the application can't run on a supported platform—or the vendor that built it is gone—this is the moment to consider moving the database to a managed cloud service, or replacing the system. It's the most involved option and shouldn't be decided under deadline pressure; ESU can buy the time to do it properly.</p>
+<h2>A sensible order of work</h2>
+<ol><li><strong>Inventory.</strong> List every server and what runs on it. Check the exact versions—many businesses discover a second, forgotten server during this step.</li><li><strong>Assess exposure.</strong> Is the server internet-facing? Who and what can reach it on the network?</li><li><strong>Test a restore</strong> of your current database onto a supported version in a test environment. This answers the compatibility question with evidence.</li><li><strong>Decide:</strong> upgrade, bridge with ESU while you migrate, or replace.</li><li><strong>Schedule the cutover</strong> outside your peak trading period, with a rollback plan.</li></ol>
+<p>If your system runs on both products, remember they're separate clocks: the database is already out of support, and the operating system follows in a few months.</p>
+
+          <div class="cta-box">
+            <h3>Still Running on 2016?</h3>
+            <p>We assess older Windows and SQL Server systems, test the upgrade path against a copy of your real data, and tell you plainly whether to upgrade, bridge with ESU or plan a replacement.</p>
+            <a href="../contact.html" class="f-btn f-btn--primary cta-button">Get an Assessment</a>
+          </div>
+
+          <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+              <div class="faq-item" data-faq-index="0">
+                <div class="faq-question">
+                  <span class="faq-question-text">Will my system stop working when support ends?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>No. The software keeps running normally. What stops is security patching and Microsoft support, so the risk grows gradually as new vulnerabilities are discovered and left unpatched.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="1">
+                <div class="faq-question">
+                  <span class="faq-question-text">How do I check which SQL Server version we're running?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Your developer or IT provider can check in seconds by running <code>SELECT @@VERSION</code> against the database. Version 13.x is SQL Server 2016. For Windows, the "About" page in Settings shows the edition and version.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="2">
+                <div class="faq-question">
+                  <span class="faq-question-text">Is it safe to keep running SQL Server 2016 if the server isn't on the internet?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Safer, but not safe indefinitely. Attacks often start on a staff PC and move across the internal network. Network isolation reduces risk while you plan; it doesn't replace patching.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="3">
+                <div class="faq-question">
+                  <span class="faq-question-text">Can we skip straight from 2016 to the newest versions?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Often yes—SQL Server supports restoring older databases onto newer versions. The deciding factor is whether your application works on the newer platform, which is why testing on a copy of production data comes first.</p>
+                </div>
+              </div>
+            
+          </div>
+
+        
+      <aside class="f-callout f-callout--tip blog-product-callout">
+        <span class="f-callout__label">Keeping a business-critical system running?</span>
+        <p>Our engineers stabilise, fix and extend legacy .NET, POS and in-house systems, without the risky rewrite. <a href="../solutions.html">See how we work &rarr;</a></p>
+      </aside>
+      </article>
+      
+      
+    <div id="relatedArticles" data-current-post="windows-server-sql-server-2016-end-of-support" data-current-tags='["Legacy Systems","SQL Server","Windows Server","Security"]'><section class="related-posts-section"><h2 class="related-posts-title">Continue reading</h2><div class="f-grid related-posts-grid"><a href="windows-server-end-of-life-legacy-system-risk.html" class="f-card f-card--link related-card"><img src="../images/blog/windows-server-end-of-life.jpg" alt="Aging Windows Server infrastructure reaching end of life" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Windows Server & SQL Server End-of-Life: Is Your Legacy System Running on Borrowed Time?</h3><p class="f-card__text">Your business system works, so the aging Windows Server and SQL Server underneath it are easy to ignore. But when Micros...</p><div class="f-tags"><span class="f-tag">Legacy Systems</span><span class="f-tag">SQL Server</span></div><div class="f-card__foot related-card__foot"><span>11 min read</span><span>Read article →</span></div></a><a href="backup-restore-testing-legacy-systems.html" class="f-card f-card--link related-card"><img src="../images/blog/backup-restore-testing-cover.svg" alt="Cover graphic contrasting nightly backup success reports against a restore test that has never been run" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Your Backup Isn't a Backup Until You've Restored It</h3><p class="f-card__text">Almost every business we assess has backups. Far fewer have ever restored one. Here's how to find out whether your backu...</p><div class="f-tags"><span class="f-tag">Legacy Systems</span><span class="f-tag">SQL Server</span></div><div class="f-card__foot related-card__foot"><span>8 min read</span><span>Read article →</span></div></a><a href="inherited-cloud-bill-where-money-leaks.html" class="f-card f-card--link related-card"><img src="../images/blog/cloud-bill-leaks-cover.svg" alt="Cover graphic of a monthly cloud bill bar chart rising each month with leak points highlighted" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Your Cloud Bill Keeps Climbing: Six Places Inherited Cloud Setups Quietly Leak Money</h3><p class="f-card__text">If you took over a Google Cloud or AWS account from a previous developer, you are probably paying for things nobody reme...</p><div class="f-tags"><span class="f-tag">Legacy Systems</span></div><div class="f-card__foot related-card__foot"><span>8 min read</span><span>Read article →</span></div></a></div></section></div>
+    </main>
+  </div>
+
+  <section class="f-section--line f-glow-bottom">
+    <div class="f-container f-cta">
+      <h2 class="f-h2">Running into this in your own system?</h2>
+      <p>Tell us what's going on. A senior engineer will reply with a written assessment, at no cost.</p>
+      <div class="f-actions">
+        <a class="f-btn f-btn--primary f-btn--glow" href="../contact.html">Book a consultation</a>
+        <a class="f-btn f-btn--secondary" href="index.html">More articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ff">
+      <div class="f-container">
+        <div class="ff__grid">
+          <div class="ff__brand">
+            <a href="../index.html" class="fh__logo"><svg class="fh__mark" viewBox="1 5 23 30" aria-hidden="true" focusable="false"><rect class="sd-b1" x="2" y="24" width="10" height="10" rx="2"/><rect class="sd-b2" x="13" y="18" width="10" height="16" rx="2"/><rect class="sd-b3" x="2" y="12" width="10" height="10" rx="2"/><rect class="sd-b4" x="13" y="6" width="10" height="10" rx="2"/></svg>SteadyDevs</a>
+            <p>Software and engineering for systems Malaysian businesses can't afford to lose.</p>
+          </div>
+          <div class="ff__col">
+            <h2>Offerings</h2>
+            <ul>
+              <li><a href="../solutions.html">Engineering services</a></li>
+              <li><a href="../einvoice.html">EInvoice Platform</a></li>
+              <li><a href="../venue-booking.html">Venue Booking</a></li>
+              <li><a href="../steadypost.html">SteadyPost</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../portfolio.html">Case studies</a></li>
+              <li><a href="../blog/index.html">Blog</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>More</h2>
+            <ul>
+              <li><a href="../pricing-terms.html">Pricing terms</a></li>
+              <li><a href="../my-account.html">My account</a></li>
+              <li><a href="https://www.linkedin.com/company/steadydevs">LinkedIn</a></li><li><a href="https://www.instagram.com/steady_devs/">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Free tools</h2>
+            <ul>
+              <li><a href="../e-invoice-checker.html">Do I need to e-invoice?</a></li>
+              <li><a href="../msic-code-lookup.html">MSIC code lookup</a></li>
+              <li><a href="../microsoft-end-of-support-lookup.html">End-of-support lookup</a></li>
+              <li><a href="../legacy-system-risk-scorecard.html">Risk scorecard</a></li>
+              <li><a href="../free-tools.html">All free tools &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ff__base">
+          <span>&copy; 2026 Steady Devs Solutions · SSM 202603092285</span>
+          <span>Malaysia · Singapore</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // Generate Table of Contents
+    function generateTableOfContents() {
+      const content = document.querySelector('.blog-content article');
+      const headings = content.querySelectorAll('h2, h3');
+      const tocList = document.getElementById('tocList');
+      const tocContainer = document.getElementById('blogToc');
+      
+      if (headings.length === 0) {
+        return;
+      }
+      
+      // Add IDs to headings
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          heading.id = `heading-${index}`;
+        }
+      });
+      
+      // Build TOC
+      let tocHTML = '';
+      headings.forEach((heading) => {
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        const id = heading.id;
+        
+        tocHTML += `
+          <li class="blog-toc-item blog-toc-item-${level}">
+            <a href="#${id}" class="blog-toc-link" data-target="${id}">${text}</a>
+          </li>
+        `;
+      });
+      
+      tocList.innerHTML = tocHTML;
+      tocContainer.style.display = 'block';
+      
+      const tocToggleBtn = document.getElementById('tocToggle');
+      if (window.innerWidth < 1100) {
+        tocToggleBtn.style.display = 'block';
+      }
+      
+      // Smooth scrolling
+      const tocLinks = tocList.querySelectorAll('.blog-toc-link');
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth < 1100) {
+              tocContainer.classList.remove('toc-visible');
+            }
+          }
+        });
+      });
+      
+      setupScrollTracking(headings);
+    }
+    
+    function setupScrollTracking(headings) {
+      const tocLinks = document.querySelectorAll('.blog-toc-link');
+      const tocContainer = document.getElementById('blogToc');
+      
+      function updateActiveLink() {
+        const scrollPosition = window.scrollY + 120;
+        let currentHeading = null;
+        
+        headings.forEach((heading) => {
+          const headingTop = heading.offsetTop;
+          if (scrollPosition >= headingTop) {
+            currentHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => link.classList.remove('active'));
+        
+        if (currentHeading) {
+          const activeLink = document.querySelector(`[data-target="${currentHeading.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            
+            // Auto-scroll TOC to keep active link visible
+            const tocRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const tocScrollTop = tocContainer.scrollTop;
+            
+            // Check if active link is above visible area
+            if (linkRect.top < tocRect.top) {
+              tocContainer.scrollTop = tocScrollTop - (tocRect.top - linkRect.top) - 20;
+            }
+            // Check if active link is below visible area
+            else if (linkRect.bottom > tocRect.bottom) {
+              tocContainer.scrollTop = tocScrollTop + (linkRect.bottom - tocRect.bottom) + 20;
+            }
+          }
+        }
+      }
+      
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      
+      updateActiveLink();
+    }
+    
+    // FAQ Toggle
+    function setupFaqToggles() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+
+    navOverlay.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    
+    // Close mobile menu when a nav link is clicked
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+    
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // TOC Toggle for Mobile/Tablet
+    const tocToggleBtn = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('blogToc');
+    
+    if (tocToggleBtn) {
+      tocToggleBtn.addEventListener('click', () => {
+        tocContainer.classList.toggle('toc-visible');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 1100 && 
+            !tocContainer.contains(e.target) && 
+            !tocToggleBtn.contains(e.target) &&
+            tocContainer.classList.contains('toc-visible')) {
+          tocContainer.classList.remove('toc-visible');
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1100) {
+          tocToggleBtn.style.display = 'none';
+          tocContainer.classList.remove('toc-visible');
+        } else if (tocContainer.style.display === 'block') {
+          tocToggleBtn.style.display = 'block';
+        }
+      });
+    }
+    
+    // Initialize
+    generateTableOfContents();
+    setupFaqToggles();
+  </script>
+  
+  <!-- Dynamic Related Posts -->
+  <script src="related-posts.js"></script>
+</body>
+</html>
