@@ -1,6 +1,6 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from footer_i18n import footer
 HEAD = {
- "title": "定制业务系统与旧版 .NET 修复 | SteadyDevs",
+ "title": "马来西亚定制业务系统与 .NET 修复 | SteadyDevs",
  "description": "按您的工作方式打造定制业务系统，并修复旧版 .NET 和 POS 系统。固定报价，马来西亚槟城。"
 }
 B = {
