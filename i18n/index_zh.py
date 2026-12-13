@@ -1,7 +1,7 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from footer_i18n import footer
 HEAD = {
- "title": "马来西亚旧版 .NET 系统专家 | SteadyDevs",
- "description": "马来西亚工程团队，RM3,860 起稳定并修复旧版 .NET 和 POS 系统，另有支持任何 POS 或 ERP 的 LHDN 电子发票平台。"
+ "title": "定制业务系统与旧版 .NET 修复 | SteadyDevs",
+ "description": "按您的工作方式打造定制业务系统，并修复旧版 .NET 和 POS 系统。固定报价，马来西亚槟城。"
 }
 B = {
  "b0": "跳至内容",

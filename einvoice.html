@@ -325,7 +325,7 @@
         <div>
           <p class="ep-pill">EInvoice Platform · in beta, early-access partners welcome</p>
           <h1>LHDN e&#8209;invoicing <span>without replacing your POS.</span></h1>
-          <p class="ep-hero__lede">For businesses whose POS, ERP or accounting system can't submit to MyInvois on its own. Connect it once. Every invoice is checked against LHDN's rules before it's sent, so it doesn't come back rejected.</p>
+          <p class="ep-hero__lede">Your POS or ERP can't file to MyInvois? Connect it once. Every invoice is checked before it's sent.</p>
           <div class="ep-btns">
             <a class="ep-btn ep-btn--ink" href="contact.html?ref=einvoice-cta">Request early access</a>
             <a class="ep-btn ep-btn--white" href="#demo">Try the live demo</a>
@@ -353,7 +353,7 @@
       <div class="ep-wrap">
         <p class="ep-label">One screen for the whole month</p>
         <h2 class="ep-h2" style="max-width: 15ch; margin: 0 auto">See what needs fixing. Before LHDN does.</h2>
-        <p class="ep-sub">Incomplete invoices, import problems and LHDN rejections, counted on one screen and linked to the field that needs fixing.</p>
+        <p class="ep-sub">Every problem on one screen, linked to the field to fix.</p>
         <div class="ep-browser ep-shadow">
           <div class="ep-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img class="t-light" src="images/einvoice/dashboard.webp" width="1800" height="675" alt="Dashboard counting incomplete invoices, staging issues, LHDN rejections and invoices ready to submit" loading="lazy">
@@ -367,10 +367,10 @@
         <p class="ep-label">The reality</p>
         <h2 class="ep-h2" style="max-width: 18ch">The parts of e-invoicing that cause trouble, handled.</h2>
         <div class="ep-cols">
-          <div><h3>Cryptic rejection codes</h3><p>LHDN's rejections name a rule, not a fix. The common causes are caught before sending; anything LHDN still rejects is shown with its reason and the field at fault. Fix it and resubmit in one click, free.</p></div>
-          <div><h3>Silent certificate expiry</h3><p>When a certificate expires, submissions stop. Upload it once; you're warned 60 days and 7 days before it affects you.</p></div>
-          <div><h3>The 7th-of-month panic</h3><p>March invoices must be submitted by 7 April, 23:59 MYT. You're warned days ahead, and nothing is sent after the cut-off.</p></div>
-          <div><h3>Missing buyer TIN above RM 10k</h3><p>LHDN blocks generic TINs on high-value sales. It's caught before submission, so the invoice never bounces. Phase 4 businesses can switch on LHDN's relaxation, which lifts the rule until 31 December 2027.</p></div>
+          <div><h3>Cryptic rejection codes</h3><p>Common errors caught before sending. Rejections show the field at fault. Resubmit free, in one click.</p></div>
+          <div><h3>Silent certificate expiry</h3><p>Warned 60 and 7 days before your certificate expires.</p></div>
+          <div><h3>The 7th-of-month panic</h3><p>Warned days before each deadline. Nothing sent late.</p></div>
+          <div><h3>Missing buyer TIN above RM 10k</h3><p>Generic TINs on big sales caught before they bounce. Phase 4 relaxation built in.</p></div>
         </div>
       </div>
     </section>
@@ -381,7 +381,7 @@
           <div class="ep-story__text">
             <p class="ep-label">Validation</p>
             <h3>Three checks before anything reaches LHDN.</h3>
-            <p>Every invoice passes three layers before a submission is attempted. Problems land in your dashboard with the field named; LHDN never sees a bad invoice.</p>
+            <p>Three checks before anything is sent. LHDN never sees a bad invoice.</p>
             <ol class="ep-tiers">
               <li><i>1</i><div><b>Structure</b>Invoice number present? Items valid? Quantities positive? Dates parseable? If not, it's refused straight away.</div></li>
               <li><i>2</i><div><b>LHDN completeness</b>Seller TIN, MSIC and address? Buyer TIN for sales above RM 10,000? Classification codes? If not, it's held for you to fix.</div></li>
@@ -398,7 +398,7 @@
           <div class="ep-story__text">
             <p class="ep-label">Product master</p>
             <h3>Tax codes set once, on the product.</h3>
-            <p>Classification code, tax type and rate live on each product. Every invoice line that uses it is filled in correctly, with no typing per invoice and no "PCS" where LHDN wants H87.</p>
+            <p>Codes and tax set once per product, filled in on every invoice.</p>
           </div>
           <div class="ep-shot ep-shadow">
             <img class="t-light" src="images/einvoice/products.webp" width="1400" height="569" alt="Product master with item codes, classification codes, tax types and rates" loading="lazy">
@@ -410,7 +410,7 @@
           <div class="ep-story__text">
             <p class="ep-label">Consolidated e-invoice</p>
             <h3>Walk-in sales, filed by the 7th.</h3>
-            <p>Walk-in sales wait for the buyer to ask for their own e-invoice. Whatever is unclaimed at month end goes to LHDN as one consolidated e-invoice, automatically on the 1st or at a click, with reminders before LHDN's 7-day deadline. A refund is filed against the right e-invoice, and sales above RM 10k are flagged for individual e-invoices.</p>
+            <p>Unclaimed walk-in sales go to LHDN as one consolidated e-invoice each month, automatically.</p>
             <p><a class="ep-link" href="consolidated-e-invoice-deadline.html">See this month's deadline</a></p>
           </div>
           <div class="ep-big"><b>7th</b><span>of every month</span><small>Consolidated e-invoice due to LHDN</small></div>
@@ -420,7 +420,7 @@
           <div class="ep-story__text">
             <p class="ep-label">Records</p>
             <h3>Every e-invoice, with its LHDN UUID.</h3>
-            <p>Seller, buyer, totals and the UUID LHDN returned, kept with every validated e-invoice. Every submission, approval, rejection and settings change is in the audit log with time, user and detail.</p>
+            <p>Every e-invoice kept with LHDN's UUID. Every action logged.</p>
           </div>
           <div class="ep-shot ep-shot--tall ep-shadow">
             <img class="t-light" src="images/einvoice/detail.webp" width="900" height="977" alt="An approved invoice's detail with its LHDN UUID, seller and buyer" loading="lazy">
@@ -435,14 +435,14 @@
         <p class="ep-label">Features</p>
         <h2 class="ep-h2" style="max-width: 18ch">Everything else you need to stay compliant.</h2>
         <div class="ep-grid">
-          <article><h3>Certificates looked after</h3><p>If you connect with your own MyInvois credentials, upload your certificate once and you're warned 60 and 7 days before it expires.</p></article>
-          <article><h3>Posting cycle enforcement</h3><p>Late submissions are blocked and you're warned days before the deadline, so the cut-off is never missed.</p></article>
-          <article><h3>Real-time status sync</h3><p>Every submitted invoice is polled from MyInvois every 5 minutes. Approved or rejected status updates automatically.</p></article>
-          <article><h3>Spreadsheet upload</h3><p>No integration needed: upload the Excel file (.xlsx) or a CSV. The file is checked before anything is imported, and the problems are listed by invoice number.</p></article>
-          <article><h3>All 8 LHDN invoice types</h3><p>Invoice, credit note, debit note, refund note and all four self-billed variants (11–14), applied automatically by your adapter.</p></article>
-          <article><h3>Multi-company ready</h3><p>Multiple business TINs under one account (Custom plan), each with its own credentials, certificate and history, fully isolated.</p></article>
-          <article><h3>Webhook callbacks</h3><p>Your system is notified the moment an invoice is approved or rejected. HMAC-SHA256 signed payloads, 4-attempt retry. Add-on.</p></article>
-          <article><h3>Cancellation window guard</h3><p>LHDN allows cancellation within 72 hours only. A countdown enforces it, and a credit note is suggested once it closes.</p></article>
+          <article><h3>Certificates looked after</h3><p>Upload once. Warned 60 and 7 days before expiry.</p></article>
+          <article><h3>Posting cycle enforcement</h3><p>Warned before every cut-off.</p></article>
+          <article><h3>Real-time status sync</h3><p>Status checked every 5 minutes.</p></article>
+          <article><h3>Spreadsheet upload</h3><p>Upload Excel or CSV. Checked before import.</p></article>
+          <article><h3>All 8 LHDN invoice types</h3><p>Invoices, credit, debit and refund notes, and self-billed.</p></article>
+          <article><h3>Multi-company ready</h3><p>Several TINs under one login (Custom plan).</p></article>
+          <article><h3>Webhook callbacks</h3><p>Your system hears the moment LHDN decides. Add-on.</p></article>
+          <article><h3>Cancellation window guard</h3><p>72-hour cancel countdown, then a credit note.</p></article>
           <article><h3>Tested against LHDN itself</h3><p>Over 1,300 automated tests, plus real submissions, cancellations and status checks against LHDN's MyInvois sandbox.</p></article>
         </div>
       </div>
@@ -453,10 +453,10 @@
         <p class="ep-label">How it works</p>
         <h2 class="ep-h2">From connect to compliant.</h2>
         <ol class="ep-steps">
-          <li><b>Connect</b><p>Generate an API key and push invoices to the REST endpoint, upload a spreadsheet, or have us write a mapping adapter for your system's export.</p></li>
-          <li><b>Validate</b><p>Every invoice passes all three tiers. Issues land in your dashboard with instructions; clean invoices queue automatically.</p></li>
-          <li><b>Submit</b><p>The invoice is sent to MyInvois under your TIN. Nothing is sent after the LHDN cut-off.</p></li>
-          <li><b>Sync &amp; notify</b><p>Status is checked every 5 minutes, your dashboard updates, and a webhook fires back to your system.</p></li>
+          <li><b>Connect</b><p>API, spreadsheet, or an adapter we write.</p></li>
+          <li><b>Validate</b><p>Three checks. Problems shown with the fix.</p></li>
+          <li><b>Submit</b><p>Sent to MyInvois under your TIN.</p></li>
+          <li><b>Sync &amp; notify</b><p>Status back in 5 minutes.</p></li>
         </ol>
       </div>
     </section>
@@ -466,12 +466,12 @@
         <div>
           <p class="ep-label">Integrations</p>
           <h2 class="ep-h2">Works with the systems you already have.</h2>
-          <p class="ep-sub">Three ways in, all built today: a REST API, spreadsheet upload, and a mapping adapter we write for your system's export. No pre-built brand connectors yet; early-access partners get theirs written during onboarding.</p>
+          <p class="ep-sub">REST API, spreadsheet upload, or an adapter we write for your export.</p>
           <ul class="ep-ways">
-            <li><b>POS systems.</b> StoreHub or any custom POS, through the API or an adapter for its export.</li>
-            <li><b>ERP and accounting.</b> SQL Account, AutoCount, SAP or any ERP that can export Excel or CSV, with a template and a dry run first.</li>
+            <li><b>POS systems.</b> StoreHub or any custom POS.</li>
+            <li><b>ERP and accounting.</b> SQL Account, AutoCount, SAP, or anything that exports Excel or CSV.</li>
             <li><b>E-commerce.</b> WooCommerce, Shopify or custom checkouts, sending each order from your store's webhook.</li>
-            <li><b>Anything else.</b> If it can make an HTTP POST, it can connect. API key authentication, no OAuth dance.</li>
+            <li><b>Anything else.</b> If it can make an HTTP POST, it connects.</li>
           </ul>
         </div>
         <div class="ep-code" role="figure" aria-label="Example API request and responses">
@@ -504,7 +504,7 @@ curl -X POST $GATEWAY/api/v1/adapter/import \
       <div class="ep-wrap">
         <p class="ep-label">Live demo · no sign-up</p>
         <h2 class="ep-h2">Try it before you commit.</h2>
-        <p class="ep-sub">The full platform, live, pre-loaded with realistic Malaysian invoices. No account needed and no LHDN calls are made. In production it connects to LHDN's MyInvois production API and submits for real.</p>
+        <p class="ep-sub">The full platform with sample invoices. No account, nothing sent to LHDN.</p>
         <div class="ep-demo-cards">
           <div><b>25 realistic invoices</b><p>Approved, submitted, LHDN rejected, cancelled, draft and pending, from Malaysian companies.</p></div>
           <div><b>Fully interactive</b><p>Submit invoices, read rejection details, edit settings, manage products, check the audit log.</p></div>
@@ -529,7 +529,7 @@ curl -X POST $GATEWAY/api/v1/adapter/import \
         <div class="ep-center">
           <p class="ep-label">Pricing</p>
           <h2 class="ep-h2">Simple pricing. No lock-in.</h2>
-          <p class="ep-sub">Every plan includes everything you need to file. Pay monthly with no contract, or pay a year up front by FPX and get two months free. All paid plans start with a 30-day free trial, no credit card required.</p>
+          <p class="ep-sub">Monthly, no contract. Pay yearly, get 2 months free. 30-day free trial, no card.</p>
         </div>
 
         <div class="ep-plans">
@@ -603,18 +603,18 @@ curl -X POST $GATEWAY/api/v1/adapter/import \
         <div id="addons" class="ep-sub-h" style="scroll-margin-top: 90px">
           <p class="ep-label">Add-ons</p>
           <h3>Pay only for the integrations you use.</h3>
-          <p class="ep-sub" style="font-size: 18px">Most businesses never need these, so they aren't baked into the plan price. Add one to any paid plan, and stop it any time.</p>
+          <p class="ep-sub" style="font-size: 18px">Only if you need them. Stop any time.</p>
         </div>
         <div class="ep-plans">
-          <article class="ep-plan"><h3>Webhooks</h3><p class="ep-price">RM 19<small> /mo</small></p><p class="ep-price-alt">or RM 190/year</p><p class="ep-desc">Your system is told the moment an invoice is approved or rejected. HMAC-signed payloads, automatic retry, up to 10 endpoints.</p></article>
-          <article class="ep-plan"><h3>POS &amp; ERP connectors</h3><p class="ep-price">RM 29<small> /mo</small></p><p class="ep-price-alt">or RM 290/year</p><p class="ep-desc">Send your POS or ERP's own export as-is. Pre-built adapters map it to MyInvois, so nothing on your side needs rewriting.</p></article>
-          <article class="ep-plan"><h3>Buyer claim portal</h3><p class="ep-price">RM 19<small> /mo</small></p><p class="ep-price-alt">or RM 190/year</p><p class="ep-desc">Buyers scan the QR code on their receipt and request their own e-invoice on your branded page. No more chasing details at the counter.</p></article>
+          <article class="ep-plan"><h3>Webhooks</h3><p class="ep-price">RM 19<small> /mo</small></p><p class="ep-price-alt">or RM 190/year</p><p class="ep-desc">Your system hears the moment LHDN decides.</p></article>
+          <article class="ep-plan"><h3>POS &amp; ERP connectors</h3><p class="ep-price">RM 29<small> /mo</small></p><p class="ep-price-alt">or RM 290/year</p><p class="ep-desc">Send your system's own export as-is.</p></article>
+          <article class="ep-plan"><h3>Buyer claim portal</h3><p class="ep-price">RM 19<small> /mo</small></p><p class="ep-price-alt">or RM 190/year</p><p class="ep-desc">Buyers scan the receipt QR and request their own e-invoice.</p></article>
         </div>
 
         <div id="setup" class="ep-sub-h" style="scroll-margin-top: 90px">
           <p class="ep-label">Setup service</p>
           <h3>Rather not set it up yourself? We'll do it with you.</h3>
-          <p class="ep-sub" style="font-size: 18px">A one-off fee that works with any plan, Free included. By the end you're filing real e-invoices, and everything we set up stays yours. A digital certificate, if you need one, is bought from an LHDN-approved provider and paid to them separately.</p>
+          <p class="ep-sub" style="font-size: 18px">One-off, any plan. You finish filing real e-invoices. Certificate, if needed, paid to the provider.</p>
         </div>
         <div class="ep-plans" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
           <article class="ep-plan">
@@ -702,7 +702,7 @@ curl -X POST $GATEWAY/api/v1/adapter/import \
       <div class="ep-wrap">
         <div class="ep-cta">
           <h2 class="ep-h2">Ready to stop worrying about LHDN?</h2>
-          <p>Try the live demo first, no sign-up needed. When you're ready, we'll walk you through connecting your system and setting up your LHDN credentials.</p>
+          <p>Try the demo. We'll help you connect when you're ready.</p>
           <div class="ep-btns">
             <a class="ep-btn ep-btn--white" href="contact.html?ref=einvoice-cta">Request early access</a>
             <a class="ep-btn" style="border: 1px solid rgba(255,255,255,.6); color: #fff" href="#demo">Try the demo first</a>
