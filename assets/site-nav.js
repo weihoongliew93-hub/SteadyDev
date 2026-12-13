@@ -473,7 +473,8 @@
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var start = function () {
     var sel = 'main > section:not(:first-child) .f-head, main > section:not(:first-child) .ep-wrap > :is(h2, .ep-label, .ep-sub), ' +
-      '.f-grid > *, .ep-grid > *, .ep-plans > *, .ep-cols > *, .ep-steps > li, .f-steps > li, .ep-story, .f-cta, .ep-cta, .ep-browser, .f-tiles > *';
+      '.f-grid > *, .ep-grid > *, .ep-plans > *, .ep-cols > *, .ep-steps > li, .f-steps > li, .ep-story, .f-cta, .ep-cta, .ep-browser, .f-tiles > *, ' +
+      '.hw-grid > *, .f-card--accent, .f-statement p, .f-row > *, .f-principles > *, .f-rail > *';
     var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) {
       return el.getBoundingClientRect().top > innerHeight * 0.9;
     });
@@ -488,6 +489,23 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { el.classList.add('f-reveal'); io.observe(el); });
+
+    // Numbers marked data-count="11" count up from 0 the first time they scroll into view.
+    var counter = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        counter.unobserve(e.target);
+        var el = e.target, to = +el.getAttribute('data-count'), t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 1200);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+      if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.textContent = '0'; counter.observe(el); }
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

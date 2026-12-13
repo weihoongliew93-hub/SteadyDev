@@ -263,6 +263,28 @@
       .hq-sl input { height: 24px; }
       .hq-big { font-size: 34px; }
     }
+    /* Home: short "why" cards and "how" icons, animated when they scroll in. */
+    .hw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hw-card { display: flex; flex-direction: column; gap: 14px; }
+    .hw-ic { width: 40px; height: 40px; fill: none; stroke: var(--crimson, #d33); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hw-principles .f-principle { display: flex; align-items: center; gap: 14px; }
+    .hw-principles .hw-ic { width: 32px; height: 32px; flex: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hw-x { stroke-dasharray: 12; stroke-dashoffset: 12; }
+      .is-in .hw-x, .hw-card:not(.f-reveal) .hw-x { animation: hw-draw .5s .5s ease-out forwards; }
+      .hw-hand { transform-origin: 12px 13px; }
+      .is-in .hw-hand, .hw-card:not(.f-reveal) .hw-hand { animation: hw-tick 3s .4s ease-in-out infinite; }
+      .is-in .hw-ic--scared, .hw-card:not(.f-reveal) .hw-ic--scared { animation: hw-shake 2.4s .6s ease-in-out infinite; }
+    }
+    @keyframes hw-draw { to { stroke-dashoffset: 0; } }
+    @keyframes hw-tick { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(200deg); } }
+    @keyframes hw-shake { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-8deg); } 88% { transform: rotate(8deg); } 92% { transform: rotate(-5deg); } 96% { transform: rotate(4deg); } }
+    @media (max-width: 860px) {
+      .hw-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hw-card { flex-direction: row; align-items: center; padding: 18px; }
+      .hw-card .f-card__title { font-size: 17px; }
+      .hw-ic { width: 32px; height: 32px; flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -326,35 +348,25 @@
         <div class="f-head">
           <p class="f-eyebrow">Why it matters</p>
           <h2 class="f-h2">Your business runs on software <span class="f-dim">nobody fully understands.</span></h2>
-          <p class="f-sub">It worked for years, so nobody worried about it. Then the developer who built it moved on, the vendor stopped answering, and now every change feels like a gamble. Sound familiar?</p>
         </div>
-        <div class="f-grid">
-          <article class="f-card f-card--wide">
-            <h3 class="f-card__title">“Our developer keeps saying it's fixed. It isn't.”</h3>
-            <p class="f-card__text" style="margin-top: 10px">The same issue comes back every few weeks. Every fix takes longer than promised, invoices keep coming, and you've quietly accepted it because finding someone better feels harder than putting up with it. It isn't. A second opinion costs far less than another year of the same problem.</p>
-          </article>
-          <article class="f-card">
+        <div class="hw-grid">
+          <article class="f-card hw-card">
+            <svg class="hw-ic hw-ic--person" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path class="hw-x" d="M17 3l4 4M21 3l-4 4"/></svg>
             <h3 class="f-card__title">“Only one person knows how it works.”</h3>
-            <p class="f-card__text" style="margin-top: 10px">And they've left, or they're about to. When something breaks, nobody knows where to start.</p>
           </article>
-          <article class="f-card">
+          <article class="f-card hw-card">
+            <svg class="hw-ic hw-ic--slow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4"/><path class="hw-hand" d="M12 13l3.5 2"/><path d="M10 2h4"/></svg>
             <h3 class="f-card__title">“It's slower every month.”</h3>
-            <p class="f-card__text" style="margin-top: 10px">Reports that took seconds now take minutes. Checkout lags at peak hours, and customers notice before you do.</p>
           </article>
-          <article class="f-card">
+          <article class="f-card hw-card">
+            <svg class="hw-ic hw-ic--scared" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
             <h3 class="f-card__title">“We're scared to touch it.”</h3>
-            <p class="f-card__text" style="margin-top: 10px">Every small fix breaks something else, so changes stop happening and the business works around the system.</p>
-          </article>
-          <article class="f-card">
-            <h3 class="f-card__title">“The vendor won't help anymore.”</h3>
-            <p class="f-card__text" style="margin-top: 10px">Acquired, shut down, or quoting a fortune for every change, while LHDN deadlines keep moving.</p>
           </article>
         </div>
 
         <div class="f-card f-card--accent" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
           <div style="max-width: 760px">
-            <h3 class="f-h3">Systems rarely fail all at once. They fail quietly, then on your busiest day.</h3>
-            <p class="f-muted" style="margin-top: 6px">You don't need a risky rewrite or a full-time hire. You need an engineer who has kept systems like yours running for 11+ years, who can read the code nobody else understands and fix it without breaking what works.</p>
+            <h3 class="f-h3">They fail quietly, then on your busiest day.</h3>
           </div>
           <a class="f-btn f-btn--primary" href="contact.html">Get a free assessment</a>
         </div>
@@ -444,32 +456,32 @@
           <p class="f-eyebrow">How we work</p>
           <h2 class="f-h2">Careful engineering, priced up front</h2>
         </div>
-        <div class="f-principles">
+        <div class="f-principles hw-principles">
           <div class="f-principle">
-            <h3 class="f-h3">Stabilise before rewriting</h3>
-            <p>We fix and improve what works today. A rewrite is a last resort, not a sales pitch.</p>
+            <svg class="hw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+            <h3 class="f-h3">Fix, don't rewrite</h3>
           </div>
           <div class="f-principle">
-            <h3 class="f-h3">A written assessment, then a fixed price</h3>
-            <p>You know the findings, the timeline and the cost before any work begins.</p>
+            <svg class="hw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            <h3 class="f-h3">Fixed price first</h3>
           </div>
           <div class="f-principle">
-            <h3 class="f-h3">Engineers you talk to directly</h3>
-            <p>No account managers. The person who reads your code answers your messages.</p>
+            <svg class="hw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg>
+            <h3 class="f-h3">Talk to the engineer</h3>
           </div>
         </div>
         <div class="f-row" style="margin-top: 64px">
           <a class="f-card" href="case-high-volume-performance-crisis.html" style="text-decoration: none">
             <div class="f-stat__value">&lt; ½ day</div>
-            <div class="f-stat__label">to resolve a loyalty-system bottleneck that had blocked a customer for days</div>
+            <div class="f-stat__label">to clear a loyalty system bottleneck</div>
           </a>
           <a class="f-card" href="case-airport-retail-pos-compliance.html" style="text-decoration: none">
             <div class="f-stat__value">Audits passed</div>
-            <div class="f-stat__label">for an airport duty-free system enforcing tariff rules and double verification</div>
+            <div class="f-stat__label">airport duty-free system</div>
           </a>
           <div class="f-card">
-            <div class="f-stat__value">11+ yrs</div>
-            <div class="f-stat__label">building and maintaining production .NET systems</div>
+            <div class="f-stat__value"><span data-count="11">11</span>+ yrs</div>
+            <div class="f-stat__label">running production systems</div>
           </div>
         </div>
       </div>

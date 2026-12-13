@@ -215,7 +215,7 @@
     }
   }
   </script>
-  <style>
+<style>
     /* Home hero: manual-work cost meter (custom business systems). */
     .hq-grid { align-items: center; }
     .hq-lead { margin-top: 12px; }
@@ -250,6 +250,28 @@
       .hq-sl input { height: 24px; }
       .hq-big { font-size: 34px; }
     }
+    /* Home: short "why" cards and "how" icons, animated when they scroll in. */
+    .hw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hw-card { display: flex; flex-direction: column; gap: 14px; }
+    .hw-ic { width: 40px; height: 40px; fill: none; stroke: var(--crimson, #d33); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hw-principles .f-principle { display: flex; align-items: center; gap: 14px; }
+    .hw-principles .hw-ic { width: 32px; height: 32px; flex: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hw-x { stroke-dasharray: 12; stroke-dashoffset: 12; }
+      .is-in .hw-x, .hw-card:not(.f-reveal) .hw-x { animation: hw-draw .5s .5s ease-out forwards; }
+      .hw-hand { transform-origin: 12px 13px; }
+      .is-in .hw-hand, .hw-card:not(.f-reveal) .hw-hand { animation: hw-tick 3s .4s ease-in-out infinite; }
+      .is-in .hw-ic--scared, .hw-card:not(.f-reveal) .hw-ic--scared { animation: hw-shake 2.4s .6s ease-in-out infinite; }
+    }
+    @keyframes hw-draw { to { stroke-dashoffset: 0; } }
+    @keyframes hw-tick { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(200deg); } }
+    @keyframes hw-shake { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-8deg); } 88% { transform: rotate(8deg); } 92% { transform: rotate(-5deg); } 96% { transform: rotate(4deg); } }
+    @media (max-width: 860px) {
+      .hw-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hw-card { flex-direction: row; align-items: center; padding: 18px; }
+      .hw-card .f-card__title { font-size: 17px; }
+      .hw-ic { width: 32px; height: 32px; flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -258,46 +280,42 @@
 <script src="../assets/site-nav.js?v=10"></script>
 <main id="main">
 <section class="f-glow-top">
-      <div class="f-container f-hero hq-hero">
-        <div class="f-hero__grid hq-grid">
-          <div class="f-hero__copy">
-            <p class="f-pill">Sistem perniagaan tersuai · Pulau Pinang</p>
-            <h1 class="f-h1">Sistem dibina mengikut <span class="f-dim">cara anda bekerja.</span></h1>
-            <p class="f-lead hq-lead">Gerakkan peluncur. Lihat kosnya dalam ringgit.</p>
-            <p class="hq-alt"><a href="#paths">Ada sistem lama untuk dibaiki? &rarr;</a></p>
-          </div>
-
-          <aside class="hq-card" aria-label="Kos kerja manual">
-            <div class="hq-q">
-              <p class="hq-ql">Berapa kos kerja manual anda?</p>
-              <p class="hq-qs">Dibuat secara manual:</p>
-              <div class="hq-chips" id="cmTask">
-                <button type="button" aria-pressed="true">Pesanan &amp; sebut harga</button>
-                <button type="button">Stok</button>
-                <button type="button">Tempahan</button>
-                <button type="button">Invois</button>
-                <button type="button">Laporan Excel</button>
-              </div>
-            </div>
-            <label class="hq-sl"><span>Jam seminggu, setiap orang</span><output id="cmHo">10</output>
-              <input type="range" id="cmH" min="1" max="40" value="10"></label>
-            <label class="hq-sl"><span>Bilangan orang</span><output id="cmPo">2</output>
-              <input type="range" id="cmP" min="1" max="10" value="2"></label>
-
-            <div class="hq-res">
-              <p class="hq-rl" id="cmLabel" data-tpl="{t} secara manual menelan kos kira-kira">Pesanan &amp; sebut harga secara manual menelan kos kira-kira</p>
-              <p class="hq-big"><span id="cmBig">RM 20,800</span><small> setahun</small></p>
-              <p class="hq-sub">Kami bina sistem yang melakukannya untuk anda.</p>
-              <div class="hq-acts">
-                <a class="f-btn f-btn--primary" href="contact.html?package=Business%20Automation">Dapatkan sebut harga tetap</a>
-                <a class="hq-link" href="portfolio.html">Lihat sistem yang kami bina &rarr;</a>
-              </div>
-              <p class="hq-note">Dikira pada kos kakitangan RM20 sejam.</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+<div class="f-container f-hero hq-hero">
+<div class="f-hero__grid hq-grid">
+<div class="f-hero__copy">
+<p class="f-pill">Sistem perniagaan tersuai · Pulau Pinang</p>
+<h1 class="f-h1">Sistem dibina mengikut <span class="f-dim">cara anda bekerja.</span></h1>
+<p class="f-lead hq-lead">Gerakkan peluncur. Lihat kosnya dalam ringgit.</p>
+<p class="hq-alt"><a href="#paths">Ada sistem lama untuk dibaiki? →</a></p>
+</div>
+<aside aria-label="Kos kerja manual" class="hq-card">
+<div class="hq-q">
+<p class="hq-ql">Berapa kos kerja manual anda?</p>
+<p class="hq-qs">Dibuat secara manual:</p>
+<div class="hq-chips" id="cmTask">
+<button aria-pressed="true" type="button">Pesanan &amp; sebut harga</button>
+<button type="button">Stok</button>
+<button type="button">Tempahan</button>
+<button type="button">Invois</button>
+<button type="button">Laporan Excel</button>
+</div>
+</div>
+<label class="hq-sl"><span>Jam seminggu, setiap orang</span><output id="cmHo">10</output>
+<input id="cmH" max="40" min="1" type="range" value="10"/></label>
+<label class="hq-sl"><span>Bilangan orang</span><output id="cmPo">2</output>
+<input id="cmP" max="10" min="1" type="range" value="2"/></label>
+<div class="hq-res">
+<p class="hq-rl" data-tpl="{t} secara manual menelan kos kira-kira" id="cmLabel">Pesanan &amp; sebut harga secara manual menelan kos kira-kira</p>
+<p class="hq-big"><span id="cmBig">RM 20,800</span><small> setahun</small></p>
+<p class="hq-sub">Kami bina sistem yang melakukannya untuk anda.</p>
+<div class="hq-acts"><a class="f-btn f-btn--primary" href="contact.html?package=Business%20Automation">Dapatkan sebut harga tetap</a>
+<a class="hq-link" href="portfolio.html">Lihat sistem yang kami bina →</a></div>
+<p class="hq-note">Dikira pada kos kakitangan RM20 sejam.</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
 <div class="f-strip">
 <div class="f-container f-strip__inner"><span>Sistem pengeluaran yang dibina dan diselenggara untuk</span> <strong>Runcit</strong><strong>F&amp;B</strong><strong>Pengangkutan</strong><strong>Operasi lapangan terbang</strong><strong>Kesetiaan &amp; POS</strong></div>
 </div>
@@ -306,34 +324,24 @@
 <div class="f-head">
 <p class="f-eyebrow">Kenapa ia penting</p>
 <h2 class="f-h2">Perniagaan anda bergantung pada perisian <span class="f-dim">yang tiada siapa faham sepenuhnya.</span></h2>
-<p class="f-sub">Ia berfungsi bertahun-tahun, jadi tiada siapa risau. Kemudian pembangun yang membinanya berpindah, vendor berhenti menjawab, dan kini setiap perubahan terasa seperti perjudian. Biasa dengar?</p>
 </div>
-<div class="f-grid">
-<article class="f-card f-card--wide">
-<h3 class="f-card__title">“Pembangun kami asyik kata sudah dibaiki. Belum.”</h3>
-<p class="f-card__text" style="margin-top: 10px">Masalah yang sama berulang setiap beberapa minggu. Setiap pembaikan mengambil masa lebih lama daripada dijanjikan, invois terus masuk, dan anda diam-diam menerimanya kerana mencari orang yang lebih baik terasa lebih sukar. Sebenarnya tidak. Pendapat kedua jauh lebih murah daripada setahun lagi dengan masalah yang sama.</p>
-</article>
-<article class="f-card">
+<div class="hw-grid">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--person" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path><path class="hw-x" d="M17 3l4 4M21 3l-4 4"></path></svg>
 <h3 class="f-card__title">“Hanya seorang yang tahu cara ia berfungsi.”</h3>
-<p class="f-card__text" style="margin-top: 10px">Dan dia sudah pergi, atau akan pergi. Apabila sesuatu rosak, tiada siapa tahu di mana hendak bermula.</p>
 </article>
-<article class="f-card">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--slow" viewbox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4"></path><path class="hw-hand" d="M12 13l3.5 2"></path><path d="M10 2h4"></path></svg>
 <h3 class="f-card__title">“Ia semakin perlahan setiap bulan.”</h3>
-<p class="f-card__text" style="margin-top: 10px">Laporan yang dahulu siap dalam beberapa saat kini mengambil masa beberapa minit. Kaunter bayaran lembap pada waktu puncak, dan pelanggan perasan sebelum anda.</p>
 </article>
-<article class="f-card">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--scared" viewbox="0 0 24 24"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
 <h3 class="f-card__title">“Kami takut hendak mengusiknya.”</h3>
-<p class="f-card__text" style="margin-top: 10px">Setiap pembaikan kecil merosakkan perkara lain, jadi perubahan terhenti dan perniagaan terpaksa menyesuaikan diri dengan sistem.</p>
-</article>
-<article class="f-card">
-<h3 class="f-card__title">“Vendor tidak mahu membantu lagi.”</h3>
-<p class="f-card__text" style="margin-top: 10px">Diambil alih, ditutup, atau mengenakan harga mahal untuk setiap perubahan, sementara tarikh akhir LHDN terus berubah.</p>
 </article>
 </div>
 <div class="f-card f-card--accent" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
 <div style="max-width: 760px">
-<h3 class="f-h3">Sistem jarang gagal sekali gus. Ia gagal secara senyap, kemudian pada hari paling sibuk anda.</h3>
-<p class="f-muted" style="margin-top: 6px">Anda tidak memerlukan penulisan semula yang berisiko atau pekerja sepenuh masa. Anda memerlukan jurutera yang telah memastikan sistem seperti anda terus berjalan selama 11 tahun lebih, yang boleh membaca kod yang tiada orang lain faham dan membaikinya tanpa merosakkan apa yang berfungsi.</p>
+<h3 class="f-h3">Ia gagal secara senyap, kemudian pada hari paling sibuk anda.</h3>
 </div>
 <a class="f-btn f-btn--primary" href="contact.html">Dapatkan penilaian percuma</a>
 </div>
@@ -393,32 +401,32 @@
 <p class="f-eyebrow">Cara kami bekerja</p>
 <h2 class="f-h2">Kejuruteraan yang teliti, harga dimaklumkan awal</h2>
 </div>
-<div class="f-principles">
+<div class="f-principles hw-principles">
 <div class="f-principle">
-<h3 class="f-h3">Stabilkan sebelum menulis semula</h3>
-<p>Kami membaiki dan menambah baik apa yang berfungsi hari ini. Menulis semula ialah pilihan terakhir, bukan taktik jualan.</p>
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg>
+<h3 class="f-h3">Baiki, bukan tulis semula</h3>
 </div>
 <div class="f-principle">
-<h3 class="f-h3">Penilaian bertulis, kemudian harga tetap</h3>
-<p>Anda tahu dapatan, jadual masa dan kosnya sebelum sebarang kerja bermula.</p>
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+<h3 class="f-h3">Harga tetap dahulu</h3>
 </div>
 <div class="f-principle">
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"></path></svg>
 <h3 class="f-h3">Bercakap terus dengan jurutera</h3>
-<p>Tiada pengurus akaun. Orang yang membaca kod anda ialah orang yang menjawab mesej anda.</p>
 </div>
 </div>
 <div class="f-row" style="margin-top: 64px">
 <a class="f-card" href="../case-high-volume-performance-crisis.html" style="text-decoration: none">
 <div class="f-stat__value">&lt; ½ hari</div>
-<div class="f-stat__label">untuk menyelesaikan kesesakan sistem kesetiaan yang telah menyekat seorang pelanggan selama beberapa hari</div>
+<div class="f-stat__label">untuk menyelesaikan kesesakan sistem kesetiaan</div>
 </a>
 <a class="f-card" href="../case-airport-retail-pos-compliance.html" style="text-decoration: none">
 <div class="f-stat__value">Lulus audit</div>
-<div class="f-stat__label">bagi sistem bebas cukai lapangan terbang yang menguatkuasakan peraturan tarif dan pengesahan berganda</div>
+<div class="f-stat__label">sistem bebas cukai lapangan terbang</div>
 </a>
 <div class="f-card">
-<div class="f-stat__value">11+ tahun</div>
-<div class="f-stat__label">membina dan menyelenggara sistem .NET pengeluaran</div>
+<div class="f-stat__value"><span data-count="11">11</span>+ tahun</div>
+<div class="f-stat__label">menjalankan sistem pengeluaran</div>
 </div>
 </div>
 </div>
@@ -505,7 +513,7 @@
 </div>
 </div>
 </footer>
-  <script>
+<script>
     (function () {
       var h = document.getElementById('cmH'), p = document.getElementById('cmP'), big = document.getElementById('cmBig');
       var task = document.getElementById('cmTask'), label = document.getElementById('cmLabel'), shown = 20800, raf;

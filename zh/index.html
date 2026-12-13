@@ -215,7 +215,7 @@
     }
   }
   </script>
-  <style>
+<style>
     /* Home hero: manual-work cost meter (custom business systems). */
     .hq-grid { align-items: center; }
     .hq-lead { margin-top: 12px; }
@@ -250,6 +250,28 @@
       .hq-sl input { height: 24px; }
       .hq-big { font-size: 34px; }
     }
+    /* Home: short "why" cards and "how" icons, animated when they scroll in. */
+    .hw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hw-card { display: flex; flex-direction: column; gap: 14px; }
+    .hw-ic { width: 40px; height: 40px; fill: none; stroke: var(--crimson, #d33); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hw-principles .f-principle { display: flex; align-items: center; gap: 14px; }
+    .hw-principles .hw-ic { width: 32px; height: 32px; flex: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hw-x { stroke-dasharray: 12; stroke-dashoffset: 12; }
+      .is-in .hw-x, .hw-card:not(.f-reveal) .hw-x { animation: hw-draw .5s .5s ease-out forwards; }
+      .hw-hand { transform-origin: 12px 13px; }
+      .is-in .hw-hand, .hw-card:not(.f-reveal) .hw-hand { animation: hw-tick 3s .4s ease-in-out infinite; }
+      .is-in .hw-ic--scared, .hw-card:not(.f-reveal) .hw-ic--scared { animation: hw-shake 2.4s .6s ease-in-out infinite; }
+    }
+    @keyframes hw-draw { to { stroke-dashoffset: 0; } }
+    @keyframes hw-tick { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(200deg); } }
+    @keyframes hw-shake { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-8deg); } 88% { transform: rotate(8deg); } 92% { transform: rotate(-5deg); } 96% { transform: rotate(4deg); } }
+    @media (max-width: 860px) {
+      .hw-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hw-card { flex-direction: row; align-items: center; padding: 18px; }
+      .hw-card .f-card__title { font-size: 17px; }
+      .hw-ic { width: 32px; height: 32px; flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -258,46 +280,42 @@
 <script src="../assets/site-nav.js?v=10"></script>
 <main id="main">
 <section class="f-glow-top">
-      <div class="f-container f-hero hq-hero">
-        <div class="f-hero__grid hq-grid">
-          <div class="f-hero__copy">
-            <p class="f-pill">定制业务系统 · 槟城</p>
-            <h1 class="f-h1">按您的工作方式<span class="f-dim">打造系统。</span></h1>
-            <p class="f-lead hq-lead">拖动滑块，看看值多少令吉。</p>
-            <p class="hq-alt"><a href="#paths">有旧系统需要修复？&rarr;</a></p>
-          </div>
-
-          <aside class="hq-card" aria-label="手工作业成本">
-            <div class="hq-q">
-              <p class="hq-ql">手工作业让您付出多少？</p>
-              <p class="hq-qs">手工处理的工作：</p>
-              <div class="hq-chips" id="cmTask">
-                <button type="button" aria-pressed="true">订单与报价</button>
-                <button type="button">库存</button>
-                <button type="button">预约</button>
-                <button type="button">发票</button>
-                <button type="button">Excel 报表</button>
-              </div>
-            </div>
-            <label class="hq-sl"><span>每人每周小时数</span><output id="cmHo">10</output>
-              <input type="range" id="cmH" min="1" max="40" value="10"></label>
-            <label class="hq-sl"><span>人数</span><output id="cmPo">2</output>
-              <input type="range" id="cmP" min="1" max="10" value="2"></label>
-
-            <div class="hq-res">
-              <p class="hq-rl" id="cmLabel" data-tpl="{t}靠手工，成本约为">订单与报价靠手工，成本约为</p>
-              <p class="hq-big"><span id="cmBig">RM 20,800</span><small> / 年</small></p>
-              <p class="hq-sub">我们为您打造自动完成这些工作的系统。</p>
-              <div class="hq-acts">
-                <a class="f-btn f-btn--primary" href="contact.html?package=Business%20Automation">获取固定报价</a>
-                <a class="hq-link" href="portfolio.html">看看我们做过的系统 &rarr;</a>
-              </div>
-              <p class="hq-note">按员工成本每小时 RM20 计算。</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+<div class="f-container f-hero hq-hero">
+<div class="f-hero__grid hq-grid">
+<div class="f-hero__copy">
+<p class="f-pill">定制业务系统 · 槟城</p>
+<h1 class="f-h1">按您的工作方式<span class="f-dim">打造系统。</span></h1>
+<p class="f-lead hq-lead">拖动滑块，看看值多少令吉。</p>
+<p class="hq-alt"><a href="#paths">有旧系统需要修复？→</a></p>
+</div>
+<aside aria-label="手工作业成本" class="hq-card">
+<div class="hq-q">
+<p class="hq-ql">手工作业让您付出多少？</p>
+<p class="hq-qs">手工处理的工作：</p>
+<div class="hq-chips" id="cmTask">
+<button aria-pressed="true" type="button">订单与报价</button>
+<button type="button">库存</button>
+<button type="button">预约</button>
+<button type="button">发票</button>
+<button type="button">Excel 报表</button>
+</div>
+</div>
+<label class="hq-sl"><span>每人每周小时数</span><output id="cmHo">10</output>
+<input id="cmH" max="40" min="1" type="range" value="10"/></label>
+<label class="hq-sl"><span>人数</span><output id="cmPo">2</output>
+<input id="cmP" max="10" min="1" type="range" value="2"/></label>
+<div class="hq-res">
+<p class="hq-rl" data-tpl="{t}靠手工，成本约为" id="cmLabel">订单与报价靠手工，成本约为</p>
+<p class="hq-big"><span id="cmBig">RM 20,800</span><small> / 年</small></p>
+<p class="hq-sub">我们为您打造自动完成这些工作的系统。</p>
+<div class="hq-acts"><a class="f-btn f-btn--primary" href="contact.html?package=Business%20Automation">获取固定报价</a>
+<a class="hq-link" href="portfolio.html">看看我们做过的系统 →</a></div>
+<p class="hq-note">按员工成本每小时 RM20 计算。</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
 <div class="f-strip">
 <div class="f-container f-strip__inner"><span>我们为以下行业开发并维护正式运行的系统</span> <strong>零售</strong><strong>餐饮</strong><strong>交通运输</strong><strong>机场运营</strong><strong>会员积分与 POS</strong></div>
 </div>
@@ -306,34 +324,24 @@
 <div class="f-head">
 <p class="f-eyebrow">为什么重要</p>
 <h2 class="f-h2">您的生意运行在<span class="f-dim">没有人完全了解的软件上。</span></h2>
-<p class="f-sub">它运行了好几年，所以没人担心。后来写它的开发人员离开了，供应商不再回复，现在每次改动都像在赌博。听起来熟悉吗？</p>
 </div>
-<div class="f-grid">
-<article class="f-card f-card--wide">
-<h3 class="f-card__title">“开发人员一直说修好了，其实没有。”</h3>
-<p class="f-card__text" style="margin-top: 10px">同样的问题每隔几周就会再出现。每次修复都比承诺的更久，账单照样寄来，而您默默接受了，因为找更好的人似乎比忍受更难。其实不然。听听第二意见，比再忍受一年同样的问题便宜得多。</p>
-</article>
-<article class="f-card">
+<div class="hw-grid">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--person" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path><path class="hw-x" d="M17 3l4 4M21 3l-4 4"></path></svg>
 <h3 class="f-card__title">“只有一个人知道它怎么运作。”</h3>
-<p class="f-card__text" style="margin-top: 10px">而这个人已经离开，或者快要离开了。一旦出问题，谁也不知道从哪里着手。</p>
 </article>
-<article class="f-card">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--slow" viewbox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4"></path><path class="hw-hand" d="M12 13l3.5 2"></path><path d="M10 2h4"></path></svg>
 <h3 class="f-card__title">“它每个月都变得更慢。”</h3>
-<p class="f-card__text" style="margin-top: 10px">以前几秒钟就出来的报表，现在要几分钟。高峰时段结账卡顿，顾客比您更早察觉。</p>
 </article>
-<article class="f-card">
+<article class="f-card hw-card">
+<svg aria-hidden="true" class="hw-ic hw-ic--scared" viewbox="0 0 24 24"><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
 <h3 class="f-card__title">“我们不敢碰它。”</h3>
-<p class="f-card__text" style="margin-top: 10px">每个小修改都会弄坏别的地方，于是没人再改动，生意只能迁就系统。</p>
-</article>
-<article class="f-card">
-<h3 class="f-card__title">“供应商不再帮忙了。”</h3>
-<p class="f-card__text" style="margin-top: 10px">被收购、倒闭，或每次改动都开天价，而 LHDN 的截止日期还在不断变动。</p>
 </article>
 </div>
 <div class="f-card f-card--accent" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
 <div style="max-width: 760px">
-<h3 class="f-h3">系统很少一下子全部崩溃。它们先是悄悄出问题，然后在您最忙的那天彻底出事。</h3>
-<p class="f-muted" style="margin-top: 6px">您不需要冒险重写，也不需要请全职员工。您需要的是一位 11 年来一直维护着类似系统的工程师，能读懂别人看不懂的代码，并在不破坏现有功能的前提下修好它。</p>
+<h3 class="f-h3">它们悄无声息地出问题，然后在您最忙的那天彻底崩溃。</h3>
 </div>
 <a class="f-btn f-btn--primary" href="contact.html">获取免费评估</a>
 </div>
@@ -393,32 +401,32 @@
 <p class="f-eyebrow">我们的工作方式</p>
 <h2 class="f-h2">严谨的工程，事先报价</h2>
 </div>
-<div class="f-principles">
+<div class="f-principles hw-principles">
 <div class="f-principle">
-<h3 class="f-h3">先稳定，再考虑重写</h3>
-<p>我们修复并改进现有能用的部分。重写是最后手段，不是推销话术。</p>
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg>
+<h3 class="f-h3">修复，而不是重写</h3>
 </div>
 <div class="f-principle">
-<h3 class="f-h3">先书面评估，再固定报价</h3>
-<p>动工之前，您就清楚评估结果、时间表和费用。</p>
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+<h3 class="f-h3">先定价，再动工</h3>
 </div>
 <div class="f-principle">
+<svg aria-hidden="true" class="hw-ic" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"></path></svg>
 <h3 class="f-h3">直接与工程师沟通</h3>
-<p>没有客户经理。读您代码的人，就是回复您消息的人。</p>
 </div>
 </div>
 <div class="f-row" style="margin-top: 64px">
 <a class="f-card" href="../case-high-volume-performance-crisis.html" style="text-decoration: none">
 <div class="f-stat__value">&lt; 半天</div>
-<div class="f-stat__label">解决了一个让客户卡住好几天的会员积分系统瓶颈</div>
+<div class="f-stat__label">解决会员积分系统瓶颈</div>
 </a>
 <a class="f-card" href="../case-airport-retail-pos-compliance.html" style="text-decoration: none">
 <div class="f-stat__value">通过审计</div>
-<div class="f-stat__label">机场免税店系统，执行关税规则和双重核查</div>
+<div class="f-stat__label">机场免税店系统</div>
 </a>
 <div class="f-card">
-<div class="f-stat__value">11 年以上</div>
-<div class="f-stat__label">开发和维护正式运行的 .NET 系统</div>
+<div class="f-stat__value"><span data-count="11">11</span> 年以上</div>
+<div class="f-stat__label">运行正式生产系统</div>
 </div>
 </div>
 </div>
@@ -505,7 +513,7 @@
 </div>
 </div>
 </footer>
-  <script>
+<script>
     (function () {
       var h = document.getElementById('cmH'), p = document.getElementById('cmP'), big = document.getElementById('cmBig');
       var task = document.getElementById('cmTask'), label = document.getElementById('cmLabel'), shown = 20800, raf;
