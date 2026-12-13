@@ -215,6 +215,42 @@
     }
   }
   </script>
+  <style>
+    /* Home hero: manual-work cost meter (custom business systems). */
+    .hq-grid { align-items: center; }
+    .hq-lead { margin-top: 12px; }
+    .hq-alt { margin-top: 20px; font-size: 15px; }
+    .hq-alt a { color: var(--faint); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .hq-card { flex: 1 1 380px; max-width: 460px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; display: grid; gap: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .hq-ql { font-weight: 600; color: var(--text-strong); margin-bottom: 10px; font-size: 16px; }
+    .hq-qs { font-size: 14px; color: var(--faint); margin: -4px 0 8px; }
+    .hq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hq-chips button { font: inherit; font-size: 14px; padding: 8px 13px; min-height: 40px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+    .hq-chips button[aria-pressed="true"] { background: var(--text-strong); color: var(--bg); border-color: var(--text-strong); }
+    .hq-sl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; color: var(--text); }
+    .hq-sl output { font-weight: 700; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+    .hq-sl input { grid-column: 1 / -1; width: 100%; accent-color: var(--crimson, #d33); height: 28px; }
+    .hq-res { border-top: 1px solid var(--border-soft); padding-top: 16px; display: grid; gap: 4px; }
+    .hq-rl { font-size: 14px; color: var(--faint); }
+    .hq-big { font-size: clamp(34px, 7vw, 46px); font-weight: 700; line-height: 1.05; color: var(--text-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .hq-big small { font-size: 16px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
+    .hq-sub { color: var(--text); font-size: 15px; }
+    .hq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 12px; }
+    .hq-link { font-size: 15px; color: var(--text-strong); }
+    .hq-note { font-size: 12px; color: var(--faint); margin-top: 6px; }
+    @media (max-width: 860px) {
+      .hq-hero { padding-top: 24px; }
+      .hq-hero .f-h1 { font-size: 30px; }
+      .hq-lead, .hq-alt { display: none; }
+      .hq-card { padding: 18px; }
+      .hq-grid { gap: 20px; }
+      .hq-card { gap: 12px; }
+      .hq-chips { gap: 6px; }
+      .hq-chips button { min-height: 36px; padding: 6px 11px; font-size: 13px; }
+      .hq-sl input { height: 24px; }
+      .hq-big { font-size: 34px; }
+    }
+  </style>
 </head>
 <body>
 <a class="f-skip" href="#main">跳至内容</a>
@@ -222,31 +258,46 @@
 <script src="../assets/site-nav.js?v=10"></script>
 <main id="main">
 <section class="f-glow-top">
-<div class="f-container f-hero">
-<div class="f-hero__grid">
-<div class="f-hero__copy">
-<p class="f-pill">软件与工程 · 马来西亚及新加坡 · 也提供英文和马来文版本</p>
-<h1 class="f-h1">关键软件，<span class="f-dim">不停摆。</span></h1>
-<p class="f-lead">SteadyDevs 开发合规与预约软件，并为马来西亚企业所依赖的旧版 .NET 系统保驾护航。</p>
-<div class="f-actions"><a class="f-btn f-btn--primary" href="contact.html">预约咨询</a> <a class="f-btn f-btn--secondary" href="#paths">了解我们的服务</a></div>
-</div>
-<aside aria-label="Free assessment" class="f-hero__aside">
-<div class="f-sys">
-<span aria-hidden="true" class="f-sys__c f-sys__c--tl"></span>
-<span aria-hidden="true" class="f-sys__c f-sys__c--tr"></span>
-<span aria-hidden="true" class="f-sys__c f-sys__c--bl"></span>
-<span aria-hidden="true" class="f-sys__c f-sys__c--br"></span>
-<div class="f-sys__head"><span class="f-sys__title">免费评估</span> <span class="f-sys__tag">不收费</span></div>
-<div class="f-sys__body">
-<p class="f-sys__lead">不确定您的系统需要什么？</p>
-<p>告诉我们哪里出了问题。30 分钟通话之后，您会收到一份书面评估：我们发现了什么、修复需要多长时间，以及固定报价。没有任何义务。</p>
-<div class="f-sys__actions"><a class="f-sys__btn f-sys__btn--accept" href="contact.html?package=Free%20Strategy%20Session">获取免费书面评估</a></div>
-</div>
-</div>
-</aside>
-</div>
-</div>
-</section>
+      <div class="f-container f-hero hq-hero">
+        <div class="f-hero__grid hq-grid">
+          <div class="f-hero__copy">
+            <p class="f-pill">定制业务系统 · 槟城</p>
+            <h1 class="f-h1">按您的工作方式<span class="f-dim">打造系统。</span></h1>
+            <p class="f-lead hq-lead">拖动滑块，看看值多少令吉。</p>
+            <p class="hq-alt"><a href="#paths">有旧系统需要修复？&rarr;</a></p>
+          </div>
+
+          <aside class="hq-card" aria-label="手工作业成本">
+            <div class="hq-q">
+              <p class="hq-ql">手工作业让您付出多少？</p>
+              <p class="hq-qs">手工处理的工作：</p>
+              <div class="hq-chips" id="cmTask">
+                <button type="button" aria-pressed="true">订单与报价</button>
+                <button type="button">库存</button>
+                <button type="button">预约</button>
+                <button type="button">发票</button>
+                <button type="button">Excel 报表</button>
+              </div>
+            </div>
+            <label class="hq-sl"><span>每人每周小时数</span><output id="cmHo">10</output>
+              <input type="range" id="cmH" min="1" max="40" value="10"></label>
+            <label class="hq-sl"><span>人数</span><output id="cmPo">2</output>
+              <input type="range" id="cmP" min="1" max="10" value="2"></label>
+
+            <div class="hq-res">
+              <p class="hq-rl" id="cmLabel" data-tpl="{t}靠手工，成本约为">订单与报价靠手工，成本约为</p>
+              <p class="hq-big"><span id="cmBig">RM 20,800</span><small> / 年</small></p>
+              <p class="hq-sub">我们为您打造自动完成这些工作的系统。</p>
+              <div class="hq-acts">
+                <a class="f-btn f-btn--primary" href="contact.html?package=Business%20Automation">获取固定报价</a>
+                <a class="hq-link" href="portfolio.html">看看我们做过的系统 &rarr;</a>
+              </div>
+              <p class="hq-note">按员工成本每小时 RM20 计算。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 <div class="f-strip">
 <div class="f-container f-strip__inner"><span>我们为以下行业开发并维护正式运行的系统</span> <strong>零售</strong><strong>餐饮</strong><strong>交通运输</strong><strong>机场运营</strong><strong>会员积分与 POS</strong></div>
 </div>
@@ -454,5 +505,25 @@
 </div>
 </div>
 </footer>
+  <script>
+    (function () {
+      var h = document.getElementById('cmH'), p = document.getElementById('cmP'), big = document.getElementById('cmBig');
+      var task = document.getElementById('cmTask'), label = document.getElementById('cmLabel'), shown = 20800, raf;
+      function fmt(n) { return 'RM ' + Math.round(n).toLocaleString('en-MY'); }
+      function update() {
+        document.getElementById('cmHo').textContent = h.value; document.getElementById('cmPo').textContent = p.value;
+        var target = h.value * p.value * 52 * 20, from = shown, t0 = performance.now();
+        cancelAnimationFrame(raf);
+        (function step(t) { var k = Math.min(1, (t - t0) / 400); shown = from + (target - from) * (1 - Math.pow(1 - k, 3)); big.textContent = fmt(shown); if (k < 1) raf = requestAnimationFrame(step); })(t0);
+      }
+      task.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        task.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        label.textContent = label.dataset.tpl.replace('{t}', b.textContent);
+      });
+      h.addEventListener('input', update); p.addEventListener('input', update);
+      var sent = false; [h, p].forEach(function (el) { el.addEventListener('change', function () { if (!sent && typeof gtag === 'function') { sent = true; gtag('event', 'cost_meter', { placement: 'home_hero' }); } }); });
+    })();
+  </script>
 </body>
 </html>
