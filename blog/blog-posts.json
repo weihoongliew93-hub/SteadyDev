@@ -16692,6 +16692,10 @@
         "text": "The fix is to keep the facts in a spreadsheet and let WordPress build the pages from it. Here's how, with <a href=\"../steadypost.html\">SteadyPost</a>, our free import plugin."
       },
       {
+        "type": "paragraph",
+        "text": "<iframe src=\"https://www.youtube-nocookie.com/embed/qUxrzXovyUQ?rel=0\" title=\"SteadyPost demo: spreadsheet to WordPress pages in one minute\" loading=\"lazy\" allow=\"accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen style=\"display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px\"></iframe>"
+      },
+      {
         "type": "heading2",
         "text": "1. Put the facts in a sheet"
       },
@@ -16815,6 +16819,10 @@
       {
         "type": "paragraph",
         "text": "We built <a href=\"../steadypost.html\">SteadyPost</a> for a narrower job: people who keep their content in a spreadsheet and come back to it. This post is our honest view of when each one fits. We make SteadyPost, so weigh it accordingly."
+      },
+      {
+        "type": "paragraph",
+        "text": "<iframe src=\"https://www.youtube-nocookie.com/embed/qUxrzXovyUQ?rel=0\" title=\"SteadyPost demo: spreadsheet to WordPress pages in one minute\" loading=\"lazy\" allow=\"accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen style=\"display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px\"></iframe>"
       },
       {
         "type": "heading2",
