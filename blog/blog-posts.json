@@ -16657,5 +16657,241 @@
     "published": true,
     "heroImage": "images/blog/windows-server-end-of-life.jpg",
     "heroImageAlt": "Aging Windows Server infrastructure reaching end of life"
+  },
+  {
+    "id": "wordpress-location-pages-from-spreadsheet",
+    "title": "One Page per Branch: Build WordPress Location Pages from a Spreadsheet",
+    "slug": "wordpress-location-pages-from-spreadsheet",
+    "excerpt": "Forty branches, forty pages, one sheet. Write the page once with {{City}} placeholders, file each page under its state, and update them all by editing the sheet.",
+    "date": "2026-12-18",
+    "dateDisplay": "December 18, 2026",
+    "readTime": "5 min read",
+    "tags": [
+      "WordPress",
+      "SteadyPost",
+      "Local SEO",
+      "Product"
+    ],
+    "author": "SteadyDevs",
+    "published": false,
+    "heroImage": "images/blog/steadypost-location-pages-cover.svg",
+    "heroImageAlt": "A spreadsheet of branches in a parent-and-child tree becoming published WordPress pages",
+    "seoTitle": "Bulk Create WordPress Location Pages from Excel",
+    "metaDescription": "Create one WordPress page per branch, city or service from a spreadsheet: a page template with {{City}} placeholders, parent pages, SEO fields and safe re-imports. Free plugin.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "A business with 40 branches needs 40 pages. Each one says the same things: where it is, when it opens, how to get there. People search for \"tuition centre Shah Alam\", not for your brand, so each branch page is worth having."
+      },
+      {
+        "type": "paragraph",
+        "text": "Building them by hand takes days. Keeping them right takes longer: change the opening hours and someone has to edit 40 pages."
+      },
+      {
+        "type": "paragraph",
+        "text": "The fix is to keep the facts in a spreadsheet and let WordPress build the pages from it. Here's how, with <a href=\"../steadypost.html\">SteadyPost</a>, our free import plugin."
+      },
+      {
+        "type": "heading2",
+        "text": "1. Put the facts in a sheet"
+      },
+      {
+        "type": "paragraph",
+        "text": "One row per branch. Only the facts, not the page copy:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "<strong>Title</strong>: Petaling Jaya",
+          "<strong>Parent</strong>: locations/selangor",
+          "<strong>City</strong>, <strong>Address</strong>, <strong>Hours</strong>, <strong>Phone</strong>",
+          "<strong>Landmark</strong> (optional): Jaya One"
+        ]
+      },
+      {
+        "type": "heading2",
+        "text": "2. Write the page once"
+      },
+      {
+        "type": "paragraph",
+        "text": "Under SteadyPost → Settings → Page templates, write the page with column names in double braces. Every row fills in its own values."
+      },
+      {
+        "type": "list",
+        "items": [
+          "<code>{{City}}</code> is replaced by that row's City.",
+          "<code>{{Hours|9 am to 6 pm}}</code> uses the text after the bar when the cell is empty.",
+          "<code>{{#Landmark}}Five minutes from {{Landmark}}.{{/Landmark}}</code> appears only on rows that have a landmark."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The same works for the title, slug, excerpt, and SEO title and description, so each page gets its own search snippet: <code>Tuition centre in {{City}}, open {{Hours}}</code>."
+      },
+      {
+        "type": "tip",
+        "text": "A row's own cell always wins. Give your flagship branch hand-written copy in the Content column and let the template fill the rest."
+      },
+      {
+        "type": "heading2",
+        "text": "3. Build the tree"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Parent column files each page under another, by title, slug or path. Rows are read top to bottom, so a parent created higher up in the same sheet is found. One sheet builds <code>/locations/selangor/petaling-jaya/</code> and every level above it."
+      },
+      {
+        "type": "heading2",
+        "text": "4. Dry run, then import"
+      },
+      {
+        "type": "paragraph",
+        "text": "Upload the sheet and press <strong>Dry run</strong>. It lists every page that would be created and flags anything odd, such as a parent it can't find. Nothing is saved. When it looks right, press <strong>Run import</strong>. If something is off afterwards, undo the whole run from History."
+      },
+      {
+        "type": "heading2",
+        "text": "5. Change the sheet, not the pages"
+      },
+      {
+        "type": "paragraph",
+        "text": "New hours? Edit the sheet and import it again. SteadyPost updates the same 40 pages instead of creating 40 more, and skips rows that haven't changed. Closed a branch? Delete its row and choose whether its page goes back to draft or into the Trash."
+      },
+      {
+        "type": "paragraph",
+        "text": "Moving hundreds of existing pages rather than building new ones? See <a href=\"import-wordpress-posts-from-excel-without-duplicates.html\">moving 800 pages into WordPress without duplicates</a>."
+      },
+      {
+        "type": "cta",
+        "title": "Try it in your browser",
+        "text": "Press Live Preview on the plugin page: a demo site opens with a sheet of branch pages already loaded. Press Run import and watch the tree appear. Nothing to install.",
+        "buttonText": "Open SteadyPost on WordPress.org",
+        "buttonLink": "https://wordpress.org/plugins/steadypost/"
+      },
+      {
+        "type": "faq",
+        "title": "Frequently Asked Questions",
+        "items": [
+          {
+            "question": "Won't 40 near-identical pages hurt SEO?",
+            "answer": "Pages that only swap the city name are thin. Give each one real local facts: address, hours, directions, a landmark, staff or photos. The template handles the layout; the sheet holds what is different."
+          },
+          {
+            "question": "Does it work with my theme or page builder?",
+            "answer": "The page body is ordinary post content: text, Markdown or HTML, including block-editor markup. Set a page template from a column if your theme has a special layout for location pages."
+          },
+          {
+            "question": "Is it free?",
+            "answer": "Yes. Page templates, parent pages, dry run and undo are all in the free plugin on WordPress.org."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wp-all-import-alternative-free",
+    "title": "WP All Import Alternative: When a Free Spreadsheet Importer Is Enough",
+    "slug": "wp-all-import-alternative-free",
+    "excerpt": "WP All Import is the big name in WordPress imports, and for XML feeds and complex stores it earns it. For a spreadsheet you keep and re-import, a smaller free tool may do the job.",
+    "date": "2027-01-08",
+    "dateDisplay": "January 8, 2027",
+    "readTime": "5 min read",
+    "tags": [
+      "WordPress",
+      "SteadyPost",
+      "Content Migration",
+      "Product"
+    ],
+    "author": "SteadyDevs",
+    "published": false,
+    "heroImage": "images/blog/steadypost-wp-all-import-alternative-cover.svg",
+    "heroImageAlt": "Spreadsheet columns mapped to WordPress fields, with dry run and undo",
+    "seoTitle": "WP All Import Alternative (Free): SteadyPost Compared",
+    "metaDescription": "An honest comparison of WP All Import and SteadyPost for importing Excel and CSV into WordPress: what each does free, when you need the paid add-ons, and when you don't.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "WP All Import has more than 100,000 active installs, and it deserves them. It reads XML, CSV, Excel and Google Sheets, and with its paid add-ons it handles almost any WordPress data you can name."
+      },
+      {
+        "type": "paragraph",
+        "text": "We built <a href=\"../steadypost.html\">SteadyPost</a> for a narrower job: people who keep their content in a spreadsheet and come back to it. This post is our honest view of when each one fits. We make SteadyPost, so weigh it accordingly."
+      },
+      {
+        "type": "heading2",
+        "text": "Pick WP All Import when"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Your data comes as an <strong>XML feed</strong> from a supplier or another system.",
+          "You sell <strong>variable products</strong> (sizes, colours) or need deep WooCommerce data.",
+          "You use <strong>complex ACF fields</strong> such as repeaters and flexible content.",
+          "You import <strong>users, orders or comments</strong>, not just posts and pages."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Per its WordPress.org listing, custom fields and recurring imports are in the paid Pro version, and ACF and WooCommerce use paid add-ons. For those jobs the price is usually worth it."
+      },
+      {
+        "type": "heading2",
+        "text": "A free tool may be enough when"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Your content lives in <strong>Excel, CSV or a Google Sheet</strong>, and you edit it there.",
+          "You want to <strong>see every change before it happens</strong>: SteadyPost's dry run shows each field as it is now and as it will be.",
+          "You want <strong>one-click undo</strong> of a whole import.",
+          "You build <strong>many similar pages</strong>: page templates with <code>{{City}}</code> placeholders and parent pages are built in.",
+          "You update <strong>simple WooCommerce products</strong> from a price list: SKU, prices, stock and weight, matched by SKU."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "All of that is in the free plugin. There is no paid tier."
+      },
+      {
+        "type": "heading2",
+        "text": "Where SteadyPost stops"
+      },
+      {
+        "type": "paragraph",
+        "text": "It doesn't read XML. It handles simple WooCommerce products only, not variations. It writes simple ACF fields (text, numbers, dates, selects), not repeaters. If you need those, use WP All Import."
+      },
+      {
+        "type": "heading2",
+        "text": "The quick test"
+      },
+      {
+        "type": "paragraph",
+        "text": "Open your spreadsheet. If every row is one post, page or simple product, and the columns are fields, try SteadyPost first. If you find yourself describing nested data, feeds or variations, go straight to WP All Import."
+      },
+      {
+        "type": "cta",
+        "title": "Try SteadyPost without installing it",
+        "text": "Press Live Preview on the plugin page. A demo site opens with a sheet already loaded, so you can run an import, dry run and undo in a minute.",
+        "buttonText": "Open SteadyPost on WordPress.org",
+        "buttonLink": "https://wordpress.org/plugins/steadypost/"
+      },
+      {
+        "type": "faq",
+        "title": "Frequently Asked Questions",
+        "items": [
+          {
+            "question": "Can I switch from WP All Import to SteadyPost?",
+            "answer": "Yes. Export your posts from SteadyPost → Export, and the Post ID column links each row to its existing post. Edit and re-upload to update them, even posts SteadyPost didn't create."
+          },
+          {
+            "question": "Does SteadyPost need a Google account?",
+            "answer": "No. Upload a CSV or Excel file. Google Sheets and Google Docs are optional."
+          },
+          {
+            "question": "Which SEO plugins does it write to?",
+            "answer": "Yoast SEO, Rank Math and SEOPress, plus Mikado/Qode theme fields or meta keys you name."
+          }
+        ]
+      }
+    ]
   }
 ]
