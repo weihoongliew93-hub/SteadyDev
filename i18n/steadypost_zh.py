@@ -9,7 +9,7 @@ B = {
  "b2": "您的电子表格，<span class=\"f-dim\">直接发布。</span>",
  "b3": "一行表格，一篇 WordPress 文章。可检查、可撤销、可批量编辑。",
  "b4": "<a class=\"f-btn f-btn--primary f-btn--glow\" data-sp-download=\"hero\" href=\"https://wordpress.org/plugins/steadypost/\" rel=\"noopener\">免费下载 SteadyPost</a>\n<a class=\"f-btn f-btn--secondary\" href=\"#tour\">看看如何运作</a>",
- "b5": "版本 1.6.0 · GPL，永久免费 · WordPress 6.0+ · PHP 7.4+ · 无需账户，无需注册 · <a data-sp-download=\"sample\" href=\"downloads/steadypost-sample-content-calendar.xlsx\">用我们的示例电子表格试试</a>",
+ "b5": "版本 1.6.1 · GPL，永久免费 · WordPress 6.0+ · PHP 7.4+ · 无需账户，无需注册 · <a data-sp-download=\"sample\" href=\"downloads/steadypost-sample-content-calendar.xlsx\">用我们的示例电子表格试试</a>",
  "b11": "全新秋季菜单上线了",
  "b13": "菜单, 新闻",
  "b15": "我们如何烘焙招牌拼配咖啡",

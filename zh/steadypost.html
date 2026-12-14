@@ -33,7 +33,7 @@
     "applicationCategory": "BusinessApplication",
     "applicationSubCategory": "WordPress plugin",
     "operatingSystem": "WordPress 6.0+",
-    "softwareVersion": "1.6.0",
+    "softwareVersion": "1.6.1",
     "description": "A free WordPress plugin that creates and updates posts in bulk from a CSV or Excel spreadsheet, with a preview, a dry run, import history with undo, and export for bulk editing.",
     "url": "https://steadydevs.com/steadypost",
     "downloadUrl": "https://wordpress.org/plugins/steadypost/",
@@ -116,6 +116,8 @@
     .sp-shot + .sp-shot { margin-top: 16px; }
     .sp-shot--crop { max-height: 520px; position: relative; }
     .sp-shot--crop::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
+    .sp-video { max-width: 900px; margin: 0 auto 72px; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .sp-video iframe { display: block; width: 100%; height: 100%; border: 0; }
     .sp-caption { margin-top: 10px; font-size: 13px; color: var(--faint); font-family: var(--mono); }
     @media (max-width: 900px) {
       .sp-tour { gap: 72px; }
@@ -163,7 +165,7 @@
 <p class="f-lead">一行表格，一篇 WordPress 文章。可检查、可撤销、可批量编辑。</p>
 <div class="f-actions"><a class="f-btn f-btn--primary f-btn--glow" data-sp-download="hero" href="https://wordpress.org/plugins/steadypost/" rel="noopener">免费下载 SteadyPost</a>
 <a class="f-btn f-btn--secondary" href="#tour">看看如何运作</a></div>
-<p class="f-note" style="margin-top: 16px">版本 1.6.0 · GPL，永久免费 · WordPress 6.0+ · PHP 7.4+ · 无需账户，无需注册 · <a data-sp-download="sample" href="../downloads/steadypost-sample-content-calendar.xlsx">用我们的示例电子表格试试</a></p>
+<p class="f-note" style="margin-top: 16px">版本 1.6.1 · GPL，永久免费 · WordPress 6.0+ · PHP 7.4+ · 无需账户，无需注册 · <a data-sp-download="sample" href="../downloads/steadypost-sample-content-calendar.xlsx">用我们的示例电子表格试试</a></p>
 </div>
 <div aria-label="示意图：电子表格的每一行变成 WordPress 文章" class="f-hero__aside sp-hero-visual">
 <div class="f-card sp-sheet">
@@ -202,6 +204,10 @@
 <h2 class="f-h2">从电子表格到已发布的文章，无需猜测</h2>
 <p class="f-sub">每一步都在您的 WordPress 后台完成。以下都是插件的真实截图。</p>
 </div>
+<div class="sp-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/qUxrzXovyUQ?rel=0" title="SteadyPost 演示：一分钟把表格变成 WordPress 页面" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
 <div class="sp-tour">
 <div class="sp-feature">
 <div class="sp-feature__copy">
@@ -355,7 +361,7 @@
 </div>
 <div class="sp-free">
 <div class="f-card f-price-card f-price-card--featured">
-<span class="f-ribbon">SteadyPost 1.6.0</span>
+<span class="f-ribbon">SteadyPost 1.6.1</span>
 <div class="f-price">$0 <small>永久</small></div>
 <ul class="f-checks">
 <li>本页所列的每项功能——不锁定，不设上限</li>

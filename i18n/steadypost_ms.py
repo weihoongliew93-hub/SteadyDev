@@ -9,7 +9,7 @@ B = {
  "b2": "Hamparan anda, <span class=\"f-dim\">diterbitkan.</span>",
  "b3": "Satu baris hamparan, satu siaran WordPress. Semak, buat asal, sunting secara pukal.",
  "b4": "<a class=\"f-btn f-btn--primary f-btn--glow\" data-sp-download=\"hero\" href=\"https://wordpress.org/plugins/steadypost/\" rel=\"noopener\">Muat turun SteadyPost — percuma</a>\n<a class=\"f-btn f-btn--secondary\" href=\"#tour\">Lihat cara ia berfungsi</a>",
- "b5": "Versi 1.6.0 · GPL, percuma selama-lamanya · WordPress 6.0+ · PHP 7.4+ · tiada akaun, tiada pendaftaran · <a data-sp-download=\"sample\" href=\"downloads/steadypost-sample-content-calendar.xlsx\">cuba dengan hamparan contoh kami</a>",
+ "b5": "Versi 1.6.1 · GPL, percuma selama-lamanya · WordPress 6.0+ · PHP 7.4+ · tiada akaun, tiada pendaftaran · <a data-sp-download=\"sample\" href=\"downloads/steadypost-sample-content-calendar.xlsx\">cuba dengan hamparan contoh kami</a>",
  "b11": "Menu musim luruh baharu kami sudah tiba",
  "b13": "Menu, Berita",
  "b15": "Cara kami memanggang kopi campuran istimewa kami",
