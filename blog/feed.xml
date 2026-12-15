@@ -8,13 +8,26 @@
     <link>https://steadydevs.com/blog/</link>
     <description>Expert insights on maintaining, stabilizing, and improving legacy .NET systems. Practical tips and real-world case studies from 11+ years of production experience.</description>
     <language>en-my</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="https://steadydevs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://steadydevs.com/images/SteadyDevsLogo.svg</url>
       <title>SteadyDevs Blog</title>
       <link>https://steadydevs.com/blog/</link>
     </image>
+
+    <item>
+      <title>Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection</title>
+      <link>https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html</link>
+      <description>Most of the work in getting started with LHDN e-invoicing happens once: access, certificate, buyer and product data, and the first real submissions. Here's what that setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or store connected.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html</guid>
+      <dc:creator>SteadyDevs</dc:creator>
+      <category>E-Invoice</category>
+      <category>MyInvois</category>
+      <category>Malaysia</category>
+      <category>Compliance</category>
+    </item>
 
     <item>
       <title>SQL Server 2016 Support Has Ended and Windows Server 2016 Is Next: What It Means for Your Business System</title>

@@ -15556,7 +15556,7 @@
       "Compliance"
     ],
     "author": "SteadyDevs",
-    "published": false,
+    "published": true,
     "heroImage": "images/blog/einvoice-setup-cover.svg",
     "heroImageAlt": "Cover graphic showing two setup paths for e-invoicing: filing from a spreadsheet, or connecting a POS or ERP system",
     "content": [

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" data-design="f">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>E-Invoice Setup: Spreadsheet or System Connection? | SteadyDevs</title>
+  <meta name="description" content="What LHDN e-invoice setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or online store connected.">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.svg">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html">
+  <meta property="og:title" content="E-Invoice Setup: Spreadsheet or System Connection?">
+  <meta property="og:description" content="What LHDN e-invoice setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or online store connected.">
+  <meta property="og:image" content="https://steadydevs.com/images/blog/einvoice-setup-cover.png">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-Invoice Setup: Spreadsheet or System Connection?">
+  <meta name="twitter:description" content="What LHDN e-invoice setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or online store connected.">
+  <meta name="twitter:image" content="https://steadydevs.com/images/blog/einvoice-setup-cover.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html">
+  
+  <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../images/blog/einvoice-setup-cover.svg" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/f.css?v=ca0c2163">
+  <link rel="stylesheet" href="blog-styles.css?v=133092a1">
+  
+  <!-- Enhanced Article Schema (BlogPosting) with AI-friendly fields -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection",
+    "alternativeHeadline": "Most of the work in getting started with LHDN e-invoicing happens once: access, certificate, buyer and product",
+    "image": "https://steadydevs.com/images/blog/einvoice-setup-cover.png",
+    "datePublished": "2026-12-15T00:00:00+08:00",
+    "dateModified": "2026-12-15T00:00:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://steadydevs.com/images/SteadyDevsLogo.svg"
+      }
+    },
+    "description": "What LHDN e-invoice setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or online store connected.",
+    "articleSection": "Compliance & Regulation",
+    "articleBody": "Most of the work in getting started with LHDN e-invoicing happens once: access, certificate, buyer and product data, and the first real submissions. Here's what that setup involves, and how to tell whether you can file from a spreadsheet or need your POS, ERP or store connected.",
+    "wordCount": 897,
+    "inLanguage": "en-MY",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "E-Invoice"
+      },
+      {
+        "@type": "Thing",
+        "name": "MyInvois"
+      },
+      {
+        "@type": "Thing",
+        "name": "Malaysia"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "SoftwareApplication",
+        "name": ".NET Framework"
+      }
+    ],
+    "keywords": "e-invoice, myinvois, malaysia, compliance",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".blog-hero h1", ".blog-content h2", ".blog-content p"]
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I set up e-invoicing myself?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Many small businesses do. The setup services are for those who would rather not spend the time learning MyInvois, certificates and field mapping, or who want their first submissions checked by someone who has done it before."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a digital certificate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You need one if invoices are submitted through LHDN's API, which is how platforms and system connections work. It's bought from an LHDN-approved certificate provider, and it expires, so put the renewal date in your calendar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Our POS isn't a well-known brand. Can it still be connected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually, yes. If it can export sales to a file or send data to a web address, the connection can be built around that. The free 20-minute call is where we check what your system can actually do before quoting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens after the setup is finished?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You file on your own, on whichever plan suits your volume. The system connection includes 30 days of fixes to the connection after it goes live."
+        }
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Article Metadata -->
+  <meta property="article:published_time" content="2026-12-15T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-15T00:00:00+08:00">
+  <meta property="article:author" content="SteadyDevs">
+  <meta property="article:section" content="Compliance & Regulation">
+  <meta property="article:tag" content="E-Invoice, MyInvois, Malaysia, Compliance">
+  
+  <!-- Alternate Language Tags -->
+  <link rel="alternate" hreflang="en-my" href="https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html" />
+  <link rel="alternate" hreflang="en" href="https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html" />
+  
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5LRWB31H8T');
+    // Fetched after the page has loaded, so it never competes with the content; calls
+    // made before then wait in dataLayer and are sent when it arrives.
+    addEventListener('load', function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LRWB31H8T';
+      document.head.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <a class="f-skip" href="#main">Skip to content</a>
+  <div id="sd-site-nav"></div>
+  <script src="../assets/site-nav.js?v=10"></script>
+  <div id="sd-legacy-stubs" hidden><button id="menuToggle" type="button"></button><nav id="mainNav"></nav><div id="navOverlay"></div><div id="stickyCta"></div><button id="backToTop" type="button"></button></div>
+
+  <!-- Post header: the site's navy hero band (f.css), so posts match the rest of the site. -->
+  <section class="f-glow-top blog-hero">
+    <div class="f-container f-page-hero">
+      <nav class="f-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection</span>
+      </nav>
+      <h1 class="f-h1">Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection</h1>
+      <p class="f-note">December 15, 2026 · 7 min read</p>
+    </div>
+  </section>
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://steadydevs.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://steadydevs.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection",
+        "item": "https://steadydevs.com/blog/einvoice-setup-guided-vs-system-connection.html"
+      }
+    ]
+  }
+  </script>
+
+  <div class="f-container blog-layout">
+    <!-- TOC toggle for narrower screens -->
+    <button type="button" class="toc-toggle-btn" id="tocToggle" aria-label="Show table of contents" aria-controls="blogToc">On this page</button>
+    
+    <!-- Table of Contents -->
+    <aside class="blog-toc" id="blogToc" style="display: none;">
+      <div class="blog-toc-title">On This Page</div>
+      <ul class="blog-toc-list" id="tocList"></ul>
+    </aside>
+    
+    <main class="blog-content" id="main">
+      <article>
+        <img src="../images/blog/einvoice-setup-cover.svg" alt="Cover graphic showing two setup paths for e-invoicing: filing from a spreadsheet, or connecting a POS or ERP system" class="blog-hero-image" width="1200" height="630" fetchpriority="high" decoding="async">
+        <p>Ask a business owner what slows down their e-invoicing and the answer is rarely the monthly filing. It's the first few weeks: getting into MyInvois, sorting out a digital certificate, cleaning up buyer details, and working out how invoices get from wherever they live today into LHDN's system.</p>
+<p>That work happens once. Done properly, everything after it becomes routine. Done in a rush, it shows up as rejected submissions and a month-end scramble. This post walks through what setup actually involves and the one question that decides how much of it you need: <strong>can you file from a spreadsheet, or does your system need to be connected?</strong></p>
+<h2>What every business has to set up, whatever its size</h2>
+<ul><li><strong>MyInvois access.</strong> Your company's login on LHDN's MyInvois portal, and the client ID and secret that let a platform submit on your behalf.</li><li><strong>A digital certificate,</strong> if you submit through the API. It's bought from an LHDN-approved certificate provider and has an expiry date, which is easy to forget a year later.</li><li><strong>Your business profile:</strong> TIN, registration number, SST details where they apply, address and MSIC code. These go on every e-invoice, so a mistake here repeats on every one.</li><li><strong>Buyers and products.</strong> Regular buyers need their TIN and registration details; products need classification codes and tax treatment.</li><li><strong>Your month-end routine,</strong> especially the consolidated e-invoice for sales to customers who didn't ask for their own. We covered how that works in <a href="einvoice-b2c-consolidation-retail-guide.html">our B2C consolidation guide</a>.</li></ul>
+<div class="tip-box"><p><strong>Most early rejections are data problems, not system problems.</strong> A buyer TIN in the wrong format or a missing classification code fails validation however good your software is. See <a href="einvoice-validation-errors-rejections-fix-guide.html">the most common validation errors</a> before you start.</p></div>
+<h2>The deciding question: where do your invoices come from?</h2>
+<h3>Filing from a spreadsheet or dashboard is enough when...</h3>
+<ul><li>You issue a manageable number of invoices, or mostly one consolidated e-invoice a month.</li><li>Your accounting or billing software can export to Excel or CSV.</li><li>Someone in the office can spend a few minutes a day or week uploading and checking.</li></ul>
+<p>Here the setup work is mostly about mapping: making sure the columns in <em>your</em> export land in the right e-invoice fields, and testing it with real data before anything goes to LHDN.</p>
+<h3>You need a system connection when...</h3>
+<ul><li>Invoices are created in a POS, ERP or online store at a volume where re-keying or daily uploads would be a job in itself.</li><li>Customers ask for their own e-invoice at the counter or checkout and expect it promptly.</li><li>You already have errors from typing the same sale into two systems.</li></ul>
+<p>A connection takes your system's export or API and sends invoices across automatically. The extra work is in mapping your system's data correctly and testing it in LHDN's sandbox before going live, because a mapping mistake in an automated connection repeats on every invoice until someone notices.</p>
+<div class="warning-box"><p><strong>Don't let the relaxation period make you wait.</strong> LHDN has eased some requirements for smaller businesses, as we explained in <a href="einvoice-interim-relaxation-2027-what-you-can-do.html">our post on the interim relaxation</a>. That buys time to set up properly; it isn't a reason to leave setup until the deadline, when every provider and consultant is busy.</p></div>
+<h2>How we handle setup</h2>
+<p>Our <a href="../einvoice.html">e-invoice platform</a> can be set up by yourself on any plan, including Free. For businesses that would rather not, we offer two one-off <a href="../einvoice.html#setup">setup services</a>:</p>
+<ul><li><strong>Guided setup (RM490 one-off)</strong> for filing from a spreadsheet or the dashboard. About two hours together online: your MyInvois access and certificate step by step, business profile, buyers and products, your own Excel export mapped and test-imported, your first e-invoices filed with you on a call, and your first month-end consolidated e-invoice walked through.</li><li><strong>System connection (from RM1,490 one-off)</strong> for a POS, ERP or online store. Everything in the guided setup, plus your system's export or API connected and mapped, tested against LHDN's sandbox before going live, a check of your first real day of invoices, and 30 days of fixes to the connection. The price is fixed after a free 20-minute call.</li></ul>
+<p>Either way, what we set up stays yours. A digital certificate, if you need one, is bought from an approved provider and paid to them directly.</p>
+
+          <div class="cta-box">
+            <h3>Want E-Invoicing Set Up Properly the First Time?</h3>
+            <p>Tell us how you invoice today and we'll tell you which setup fits, or whether you can simply do it yourself.</p>
+            <a href="../contact.html?ref=einvoice-setup" class="f-btn f-btn--primary cta-button">Ask About Setup</a>
+          </div>
+
+          <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+              <div class="faq-item" data-faq-index="0">
+                <div class="faq-question">
+                  <span class="faq-question-text">Can I set up e-invoicing myself?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes. Many small businesses do. The setup services are for those who would rather not spend the time learning MyInvois, certificates and field mapping, or who want their first submissions checked by someone who has done it before.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="1">
+                <div class="faq-question">
+                  <span class="faq-question-text">Do I need a digital certificate?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>You need one if invoices are submitted through LHDN's API, which is how platforms and system connections work. It's bought from an LHDN-approved certificate provider, and it expires, so put the renewal date in your calendar.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="2">
+                <div class="faq-question">
+                  <span class="faq-question-text">Our POS isn't a well-known brand. Can it still be connected?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Usually, yes. If it can export sales to a file or send data to a web address, the connection can be built around that. The free 20-minute call is where we check what your system can actually do before quoting.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="3">
+                <div class="faq-question">
+                  <span class="faq-question-text">What happens after the setup is finished?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>You file on your own, on whichever plan suits your volume. The system connection includes 30 days of fixes to the connection after it goes live.</p>
+                </div>
+              </div>
+            
+          </div>
+
+        
+      <aside class="f-callout f-callout--tip blog-product-callout">
+        <span class="f-callout__label">Filing e-invoices with LHDN?</span>
+        <p>SteadyDevs e-Invoice connects your POS, ERP or spreadsheet to MyInvois. It checks every invoice against LHDN's rules before sending, files the monthly consolidated e-invoice for walk-in sales, and bills monthly with no lock-in. <a href="../einvoice.html">See the e-Invoice platform &rarr;</a> <a href="../einvoice.html#demo">Or try the live demo, no sign-up &rarr;</a></p>
+        <p>Free tools: <a href="../myinvois-error-codes.html">MyInvois error codes explained</a> &middot; <a href="../e-invoice-tin-checker.html">TIN and field checker</a> &middot; <a href="../myinvois-code-lookup.html">MyInvois code lookup</a> &middot; <a href="../e-invoice-json-checker.html">MyInvois JSON checker</a></p>
+      </aside>
+      </article>
+      
+      
+    <div id="relatedArticles" data-current-post="einvoice-setup-guided-vs-system-connection" data-current-tags='["E-Invoice","MyInvois","Malaysia","Compliance"]'><section class="related-posts-section"><h2 class="related-posts-title">Continue reading</h2><div class="f-grid related-posts-grid"><a href="self-billed-einvoice-malaysia-guide.html" class="f-card f-card--link related-card"><img src="../images/blog/self-billed-einvoice-cover.svg" alt="Cover graphic showing a foreign supplier invoice becoming a validated self-billed e-invoice issued by the buyer" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Self-Billed E-Invoices in Malaysia: The LHDN Guideline Explained (2026)</h3><p class="f-card__text">Most businesses sorted out e-invoicing their customers. Self-billing is the other half: the transactions where you, the ...</p><div class="f-tags"><span class="f-tag">E-Invoice</span><span class="f-tag">MyInvois</span></div><div class="f-card__foot related-card__foot"><span>13 min read</span><span>Read article →</span></div></a><a href="einvoice-svdp-voluntary-disclosure-fix-past-mistakes.html" class="f-card f-card--link related-card"><img src="../images/blog/einvoice-svdp-cover.svg" alt="Cover graphic: LHDN e-Invoice Special Voluntary Disclosure Programme until 31 December 2027" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">The E-Invoice Voluntary Disclosure Programme: How to Fix Past Mistakes Before 2028</h3><p class="f-card__text">Missed e-invoice submissions or sent ones with errors? LHDN's Special Voluntary Disclosure Programme lets you correct th...</p><div class="f-tags"><span class="f-tag">E-Invoice</span><span class="f-tag">MyInvois</span></div><div class="f-card__foot related-card__foot"><span>7 min read</span><span>Read article →</span></div></a><a href="einvoice-interim-relaxation-2027-what-you-can-do.html" class="f-card f-card--link related-card"><img src="../images/blog/einvoice-relaxation-2027-cover.svg" alt="Cover graphic: Phase 4 e-invoice interim relaxation until 31 December 2027" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">E-Invoice Relaxation Until 2027: What Phase 4 Businesses Can and Can't Do</h3><p class="f-card__text">Phase 4 businesses have until 31 December 2027 before full e-invoice enforcement. The relaxation is generous, but it has...</p><div class="f-tags"><span class="f-tag">E-Invoice</span><span class="f-tag">MyInvois</span></div><div class="f-card__foot related-card__foot"><span>7 min read</span><span>Read article →</span></div></a></div></section></div>
+    </main>
+  </div>
+
+  <section class="f-section--line f-glow-bottom">
+    <div class="f-container f-cta">
+      <h2 class="f-h2">Running into this in your own system?</h2>
+      <p>Tell us what's going on. A senior engineer will reply with a written assessment, at no cost.</p>
+      <div class="f-actions">
+        <a class="f-btn f-btn--primary f-btn--glow" href="../contact.html">Book a consultation</a>
+        <a class="f-btn f-btn--secondary" href="index.html">More articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ff">
+      <div class="f-container">
+        <div class="ff__grid">
+          <div class="ff__brand">
+            <a href="../index.html" class="fh__logo"><svg class="fh__mark" viewBox="1 5 23 30" aria-hidden="true" focusable="false"><rect class="sd-b1" x="2" y="24" width="10" height="10" rx="2"/><rect class="sd-b2" x="13" y="18" width="10" height="16" rx="2"/><rect class="sd-b3" x="2" y="12" width="10" height="10" rx="2"/><rect class="sd-b4" x="13" y="6" width="10" height="10" rx="2"/></svg>SteadyDevs</a>
+            <p>Software and engineering for systems Malaysian businesses can't afford to lose.</p>
+          </div>
+          <div class="ff__col">
+            <h2>Offerings</h2>
+            <ul>
+              <li><a href="../solutions.html">Engineering services</a></li>
+              <li><a href="../einvoice.html">EInvoice Platform</a></li>
+              <li><a href="../venue-booking.html">Venue Booking</a></li>
+              <li><a href="../steadypost.html">SteadyPost</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../portfolio.html">Case studies</a></li>
+              <li><a href="../blog/index.html">Blog</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>More</h2>
+            <ul>
+              <li><a href="../pricing-terms.html">Pricing terms</a></li>
+              <li><a href="../my-account.html">My account</a></li>
+              <li><a href="https://www.linkedin.com/company/steadydevs">LinkedIn</a></li><li><a href="https://www.instagram.com/steady_devs/">Instagram</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Free tools</h2>
+            <ul>
+              <li><a href="../e-invoice-checker.html">Do I need to e-invoice?</a></li>
+              <li><a href="../msic-code-lookup.html">MSIC code lookup</a></li>
+              <li><a href="../microsoft-end-of-support-lookup.html">End-of-support lookup</a></li>
+              <li><a href="../legacy-system-risk-scorecard.html">Risk scorecard</a></li>
+              <li><a href="../free-tools.html">All free tools &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ff__base">
+          <span>&copy; 2026 Steady Devs Solutions · SSM 202603092285</span>
+          <span>Malaysia · Singapore</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // Generate Table of Contents
+    function generateTableOfContents() {
+      const content = document.querySelector('.blog-content article');
+      const headings = content.querySelectorAll('h2, h3');
+      const tocList = document.getElementById('tocList');
+      const tocContainer = document.getElementById('blogToc');
+      
+      if (headings.length === 0) {
+        return;
+      }
+      
+      // Add IDs to headings
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          heading.id = `heading-${index}`;
+        }
+      });
+      
+      // Build TOC
+      let tocHTML = '';
+      headings.forEach((heading) => {
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        const id = heading.id;
+        
+        tocHTML += `
+          <li class="blog-toc-item blog-toc-item-${level}">
+            <a href="#${id}" class="blog-toc-link" data-target="${id}">${text}</a>
+          </li>
+        `;
+      });
+      
+      tocList.innerHTML = tocHTML;
+      tocContainer.style.display = 'block';
+      
+      const tocToggleBtn = document.getElementById('tocToggle');
+      if (window.innerWidth < 1100) {
+        tocToggleBtn.style.display = 'block';
+      }
+      
+      // Smooth scrolling
+      const tocLinks = tocList.querySelectorAll('.blog-toc-link');
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth < 1100) {
+              tocContainer.classList.remove('toc-visible');
+            }
+          }
+        });
+      });
+      
+      setupScrollTracking(headings);
+    }
+    
+    function setupScrollTracking(headings) {
+      const tocLinks = document.querySelectorAll('.blog-toc-link');
+      const tocContainer = document.getElementById('blogToc');
+      
+      function updateActiveLink() {
+        const scrollPosition = window.scrollY + 120;
+        let currentHeading = null;
+        
+        headings.forEach((heading) => {
+          const headingTop = heading.offsetTop;
+          if (scrollPosition >= headingTop) {
+            currentHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => link.classList.remove('active'));
+        
+        if (currentHeading) {
+          const activeLink = document.querySelector(`[data-target="${currentHeading.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            
+            // Auto-scroll TOC to keep active link visible
+            const tocRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const tocScrollTop = tocContainer.scrollTop;
+            
+            // Check if active link is above visible area
+            if (linkRect.top < tocRect.top) {
+              tocContainer.scrollTop = tocScrollTop - (tocRect.top - linkRect.top) - 20;
+            }
+            // Check if active link is below visible area
+            else if (linkRect.bottom > tocRect.bottom) {
+              tocContainer.scrollTop = tocScrollTop + (linkRect.bottom - tocRect.bottom) + 20;
+            }
+          }
+        }
+      }
+      
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      
+      updateActiveLink();
+    }
+    
+    // FAQ Toggle
+    function setupFaqToggles() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+
+    navOverlay.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    
+    // Close mobile menu when a nav link is clicked
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+    
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // TOC Toggle for Mobile/Tablet
+    const tocToggleBtn = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('blogToc');
+    
+    if (tocToggleBtn) {
+      tocToggleBtn.addEventListener('click', () => {
+        tocContainer.classList.toggle('toc-visible');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 1100 && 
+            !tocContainer.contains(e.target) && 
+            !tocToggleBtn.contains(e.target) &&
+            tocContainer.classList.contains('toc-visible')) {
+          tocContainer.classList.remove('toc-visible');
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1100) {
+          tocToggleBtn.style.display = 'none';
+          tocContainer.classList.remove('toc-visible');
+        } else if (tocContainer.style.display === 'block') {
+          tocToggleBtn.style.display = 'block';
+        }
+      });
+    }
+    
+    // Initialize
+    generateTableOfContents();
+    setupFaqToggles();
+  </script>
+  
+  <!-- Dynamic Related Posts -->
+  <script src="related-posts.js"></script>
+</body>
+</html>
