@@ -15,7 +15,54 @@
 <meta content="https://steadydevs.com/images/steadydevs-og.png" property="og:image"/>
 <meta content="summary" name="twitter:card"/>
 <link href="https://steadydevs.com/zh/e-invoice-tin-checker.html" rel="canonical"/><link href="https://steadydevs.com/e-invoice-tin-checker.html" hreflang="x-default" rel="alternate"/><link href="https://steadydevs.com/zh/e-invoice-tin-checker.html" hreflang="zh-Hans" rel="alternate"/><link href="https://steadydevs.com/ms/e-invoice-tin-checker.html" hreflang="ms" rel="alternate"/><link href="https://steadydevs.com/e-invoice-tin-checker.html" hreflang="en" rel="alternate"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "买方没有 TIN 时该用什么？", "acceptedAnswer": {"@type": "Answer", "text": "使用 LHDN 的其中一个通用 TIN。只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人，使用 EI00000000010 并搭配该号码。只有护照的外国个人，或出口销售中的外国买方，使用 EI00000000020。政府或法定机构使用 EI00000000040。提供注册号码的马来西亚企业不能使用 EI00000000010：请向对方索取自己的 TIN。"}}, {"@type": "Question", "name": "EI00000000010 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "LHDN 的公众通用 TIN。它用于开给只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人的电子发票，也作为合并电子发票上的买方 TIN，买方证件号码填 \"NA\"。如果搭配商业注册号码，或用在没有买方证件号码的普通发票上，LHDN 会接受提交，随后把电子发票标记为无效。"}}, {"@type": "Question", "name": "为什么我的电子发票因为电话号码被拒绝？", "acceptedAnswer": {"@type": "Answer", "text": "联系电话是必填的，而 LHDN 会拒绝少于 8 个字符的号码。\"N/A\" 和 \"-\" 都无法通过这项检查。请连同国家代码填写，例如 +60123456789。在合并电子发票上，买方是公众，LHDN 的占位符是 \"NA\"，没有斜线。"}}, {"@type": "Question", "name": "合并电子发票可以超过 RM10,000 吗？", "acceptedAnswer": {"@type": "Answer", "text": "总额可以。RM10,000 规则针对的是单笔销售：任何一笔超过 RM10,000 的交易都需要单独的电子发票，不能纳入合并发票。处于宽限期（至 2027 年 12 月 31 日）的第 4 阶段企业可以合并所有销售，包括超过 RM10,000 的销售。"}}, {"@type": "Question", "name": "这项检查能告诉我 TIN 是真的吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。它只检查格式，以及 LHDN 关于哪个 TIN 搭配哪种证件的规则。只有 LHDN 能确认 TIN 已注册并与证件号码相符。买方可以在 MyTax 中找到自己的 TIN，而连接到 MyInvois 的系统可以在发送前通过 LHDN 的 Validate TIN API 核对 TIN 与证件号码。"}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "买方没有 TIN 时该用什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使用 LHDN 的其中一个通用 TIN。只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人，使用 EI00000000010 并搭配该号码。只有护照的外国个人，或出口销售中的外国买方，使用 EI00000000020。政府或法定机构使用 EI00000000040。提供注册号码的马来西亚企业不能使用 EI00000000010：请向对方索取自己的 TIN。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "EI00000000010 是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LHDN 的公众通用 TIN。它用于开给只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人的电子发票，也作为合并电子发票上的买方 TIN，买方证件号码填 \"NA\"。如果搭配商业注册号码，或用在没有买方证件号码的普通发票上，LHDN 会接受提交，随后把电子发票标记为无效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么我的电子发票因为电话号码被拒绝？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "联系电话是必填的，而 LHDN 会拒绝少于 8 个字符的号码。\"N/A\" 和 \"-\" 都无法通过这项检查。请连同国家代码填写，例如 +60123456789。在合并电子发票上，买方是公众，LHDN 的占位符是 \"NA\"，没有斜线。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "合并电子发票可以超过 RM10,000 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "总额可以。RM10,000 规则针对的是单笔销售：任何一笔超过 RM10,000 的交易都需要单独的电子发票，不能纳入合并发票。处于宽限期（至 2027 年 12 月 31 日）的第 4 阶段企业可以合并所有销售，包括超过 RM10,000 的销售。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这项检查能告诉我 TIN 是真的吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。它只检查格式，以及 LHDN 关于哪个 TIN 搭配哪种证件的规则。只有 LHDN 能确认 TIN 已注册并与证件号码相符。买方可以在 MyTax 中找到自己的 TIN，而连接到 MyInvois 的系统可以在发送前通过 LHDN 的 Validate TIN API 核对 TIN 与证件号码。"
+      }
+    }
+  ]
+}
+  </script>
 <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta content="#0A0B0F" name="theme-color"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -63,11 +110,10 @@
 <p class="f-eyebrow">免费工具 · LHDN 电子发票</p>
 <h1 class="f-h1">电子发票 TIN 与字段检查</h1>
 <p class="f-lead">按照将填入电子发票的样子，输入买方的 TIN、证件号码、电话和电邮。看看哪些会被 LHDN 拒绝或标记为无效（Invalid），以及提交前如何逐一修正。全部在您的浏览器中运行；您输入的内容不会发送到任何地方。</p>
-      </div>
-    </section>
-
-    <section class="f-section f-tool-section">
-      <div class="f-container">
+</div>
+</section>
+<section class="f-section f-tool-section">
+<div class="f-container">
 <div class="tin">
 <form autocomplete="off" class="f-form" id="tinForm" novalidate=""><input name="language" type="hidden" value="Chinese"/>
 <div class="f-field">
@@ -168,7 +214,7 @@
 <div class="tin-foot" data-s="foot" hidden="">
 <p class="tin-dim" data-s="cons" hidden="">在合并电子发票上，买方名称还要填 General Public，地址填 NA，州代码填 17，每一行的分类代码都填 004。</p>
 <p class="tin-dim">这里只检查格式和 LHDN 的规则，无法判断 TIN 是否已注册或是否属于这位买方。买方可在 <a href="https://mytax.hasil.gov.my">MyTax</a> 中查看自己的 TIN，而连接到 MyInvois 的系统可以通过 LHDN 的 Validate TIN API 核对 TIN 与证件号码。</p>
-<p><a href="einvoice.html">在每张发票送达 LHDN 之前都进行这些检查 →</a> <a href="einvoice.html#demo">或试用在线演示，无需注册 →</a></p>
+<p><a href="einvoice.html">在每张发票送达 LHDN 前自动做这些检查 →</a> <a href="einvoice.html#demo">或试用在线演示，无需注册 →</a></p>
 </div>
 </div>
 </div>
@@ -191,6 +237,7 @@
 </table>
 </div>
 <div class="f-prose">
+<p>要为海外供应商或个人给自己开电子发票？我们的<a href="../blog/self-billed-einvoice-malaysia-guide.html">自开电子发票指南</a>列出 LHDN 允许的九类交易、截止日期，以及何时可以合并开票。</p>
 <h3>为什么 LHDN 会先接受某些错误，再把电子发票标记为无效</h3>
 <p>LHDN 分两个阶段检查电子发票。提交时，它检查结构：必填字段、长度和格式。电话号码填 "N/A" 会在这一步失败，文件会被立即拒绝。</p>
 <p>通过的文件会被接受，然后再根据 LHDN 自己的记录和规则验证，包括哪个通用 TIN 可以搭配哪种证件。通用 TIN 搭配 BRN，或普通发票上使用 EI00000000010 却没有买方证件号码，都能通过第一阶段，但片刻之后就会被标记为无效。</p>
@@ -199,7 +246,7 @@
 <div class="f-head" style="margin-top: 56px"><h2 class="f-h2">常见问题</h2></div>
 <div class="f-faq"><details><summary>买方没有 TIN 时该用什么？</summary><div>使用 LHDN 的其中一个通用 TIN。只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人，使用 EI00000000010 并搭配该号码。只有护照的外国个人，或出口销售中的外国买方，使用 EI00000000020。政府或法定机构使用 EI00000000040。提供注册号码的马来西亚企业不能使用 EI00000000010：请向对方索取自己的 TIN。</div></details><details><summary>EI00000000010 是什么？</summary><div>LHDN 的公众通用 TIN。它用于开给只提供 MyKad 或 MyTentera 号码的马来西亚个人，或 MyPR、MyKAS 持有人的电子发票，也作为合并电子发票上的买方 TIN，买方证件号码填 "NA"。如果搭配商业注册号码，或用在没有买方证件号码的普通发票上，LHDN 会接受提交，随后把电子发票标记为无效。</div></details><details><summary>为什么我的电子发票因为电话号码被拒绝？</summary><div>联系电话是必填的，而 LHDN 会拒绝少于 8 个字符的号码。"N/A" 和 "-" 都无法通过这项检查。请连同国家代码填写，例如 +60123456789。在合并电子发票上，买方是公众，LHDN 的占位符是 "NA"，没有斜线。</div></details><details><summary>合并电子发票可以超过 RM10,000 吗？</summary><div>总额可以。RM10,000 规则针对的是单笔销售：任何一笔超过 RM10,000 的交易都需要单独的电子发票，不能纳入合并发票。处于宽限期（至 2027 年 12 月 31 日）的第 4 阶段企业可以合并所有销售，包括超过 RM10,000 的销售。</div></details><details><summary>这项检查能告诉我 TIN 是真的吗？</summary><div>不能。它只检查格式，以及 LHDN 关于哪个 TIN 搭配哪种证件的规则。只有 LHDN 能确认 TIN 已注册并与证件号码相符。买方可以在 MyTax 中找到自己的 TIN，而连接到 MyInvois 的系统可以在发送前通过 LHDN 的 Validate TIN API 核对 TIN 与证件号码。</div></details></div>
 <div class="f-callout f-callout--tip" style="margin-top: 40px"><span class="f-callout__label">每次提交之前</span>
-          我们的电子发票平台在每张发票送达 LHDN 之前都会检查通用 TIN 和 RM10,000 规则，把门市收据留到月底的合并电子发票，并在门市买方没有提供电话时填上 LHDN 的 NA。<a href="einvoice.html">了解电子发票平台 →</a> 还不确定是否需要开电子发票？<a href="e-invoice-checker.html">三个问题帮您确认 →</a> 需要卖方的 MSIC 代码？<a href="msic-code-lookup.html">在这里查找 →</a></div>
+          我们的电子发票平台会在每张发票送达 LHDN 前检查通用 TIN 和 RM10,000 规则，为月底合并电子发票保留散客收据，并在散客没有提供电话号码时填入 LHDN 的 NA。<a href="einvoice.html">查看电子发票平台 →</a> 不确定是否需要开电子发票？<a href="e-invoice-checker.html">三个问题帮您判断 →</a> 需要卖方的 MSIC 代码？<a href="msic-code-lookup.html">在这里查找 →</a> 已被 ERR237 之类的代码拒绝？<a href="../myinvois-error-codes.html">看看是什么意思 →</a></div>
 </div>
 </section>
 </main>

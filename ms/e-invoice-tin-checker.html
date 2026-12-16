@@ -15,7 +15,54 @@
 <meta content="https://steadydevs.com/images/steadydevs-og.png" property="og:image"/>
 <meta content="summary" name="twitter:card"/>
 <link href="https://steadydevs.com/ms/e-invoice-tin-checker.html" rel="canonical"/><link href="https://steadydevs.com/e-invoice-tin-checker.html" hreflang="x-default" rel="alternate"/><link href="https://steadydevs.com/zh/e-invoice-tin-checker.html" hreflang="zh-Hans" rel="alternate"/><link href="https://steadydevs.com/ms/e-invoice-tin-checker.html" hreflang="ms" rel="alternate"/><link href="https://steadydevs.com/e-invoice-tin-checker.html" hreflang="en" rel="alternate"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TIN apa yang saya gunakan bagi pembeli yang tiada TIN?", "acceptedAnswer": {"@type": "Answer", "text": "Gunakan salah satu TIN am LHDN. Bagi individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, gunakan EI00000000010 bersama nombor itu. Bagi individu asing yang hanya mempunyai pasport, atau pembeli asing pada jualan eksport, gunakan EI00000000020. Bagi badan kerajaan atau berkanun, gunakan EI00000000040. Perniagaan Malaysia yang memberikan nombor pendaftarannya tidak boleh menggunakan EI00000000010: minta TIN sendiri daripadanya."}}, {"@type": "Question", "name": "Apakah EI00000000010?", "acceptedAnswer": {"@type": "Answer", "text": "TIN orang awam LHDN. Ia digunakan pada e-Invois kepada individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, dan pada e-Invois disatukan sebagai TIN pembeli, dengan ID pembeli \"NA\". Di sebelah nombor pendaftaran perniagaan, atau pada invois biasa tanpa ID pembeli, LHDN menerima penghantaran itu dan kemudian menandakan e-Invois Tidak Sah."}}, {"@type": "Question", "name": "Mengapa e-Invois saya ditolak kerana nombor telefon?", "acceptedAnswer": {"@type": "Answer", "text": "Nombor telefon adalah wajib, dan LHDN menolak nombor yang kurang daripada 8 aksara. \"N/A\" dan \"-\" gagal semakan itu. Tulis nombor dengan kod negara, seperti +60123456789. Pada e-Invois disatukan, apabila pembeli ialah orang awam, pemegang tempat LHDN ialah \"NA\", tanpa garis miring."}}, {"@type": "Question", "name": "Bolehkah e-Invois disatukan melebihi RM10,000?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, dari segi jumlah. Peraturan RM10,000 adalah tentang jualan tunggal: mana-mana satu transaksi melebihi RM10,000 memerlukan e-Invois sendiri dan tidak boleh dimasukkan dalam e-Invois disatukan. Perniagaan Fasa 4 dalam tempoh kelonggaran, yang berlangsung hingga 31 Disember 2027, boleh menyatukan semua jualan mereka, termasuk yang melebihi RM10,000."}}, {"@type": "Question", "name": "Adakah semakan ini memberitahu saya TIN itu sebenar?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Ia menyemak format dan peraturan LHDN tentang TIN yang mana digunakan bersama ID yang mana. Hanya LHDN boleh mengesahkan bahawa TIN berdaftar dan sepadan dengan nombor ID. Pembeli boleh mencari TIN mereka dalam MyTax, dan sistem yang disambungkan ke MyInvois boleh menyemak pasangan TIN dan ID dengan API Validate TIN LHDN sebelum menghantar."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "TIN apa yang saya gunakan bagi pembeli yang tiada TIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gunakan salah satu TIN am LHDN. Bagi individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, gunakan EI00000000010 bersama nombor itu. Bagi individu asing yang hanya mempunyai pasport, atau pembeli asing pada jualan eksport, gunakan EI00000000020. Bagi badan kerajaan atau berkanun, gunakan EI00000000040. Perniagaan Malaysia yang memberikan nombor pendaftarannya tidak boleh menggunakan EI00000000010: minta TIN sendiri daripadanya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah EI00000000010?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TIN orang awam LHDN. Ia digunakan pada e-Invois kepada individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, dan pada e-Invois disatukan sebagai TIN pembeli, dengan ID pembeli \"NA\". Di sebelah nombor pendaftaran perniagaan, atau pada invois biasa tanpa ID pembeli, LHDN menerima penghantaran itu dan kemudian menandakan e-Invois Tidak Sah."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa e-Invois saya ditolak kerana nombor telefon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nombor telefon adalah wajib, dan LHDN menolak nombor yang kurang daripada 8 aksara. \"N/A\" dan \"-\" gagal semakan itu. Tulis nombor dengan kod negara, seperti +60123456789. Pada e-Invois disatukan, apabila pembeli ialah orang awam, pemegang tempat LHDN ialah \"NA\", tanpa garis miring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bolehkah e-Invois disatukan melebihi RM10,000?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya, dari segi jumlah. Peraturan RM10,000 adalah tentang jualan tunggal: mana-mana satu transaksi melebihi RM10,000 memerlukan e-Invois sendiri dan tidak boleh dimasukkan dalam e-Invois disatukan. Perniagaan Fasa 4 dalam tempoh kelonggaran, yang berlangsung hingga 31 Disember 2027, boleh menyatukan semua jualan mereka, termasuk yang melebihi RM10,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Adakah semakan ini memberitahu saya TIN itu sebenar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak. Ia menyemak format dan peraturan LHDN tentang TIN yang mana digunakan bersama ID yang mana. Hanya LHDN boleh mengesahkan bahawa TIN berdaftar dan sepadan dengan nombor ID. Pembeli boleh mencari TIN mereka dalam MyTax, dan sistem yang disambungkan ke MyInvois boleh menyemak pasangan TIN dan ID dengan API Validate TIN LHDN sebelum menghantar."
+      }
+    }
+  ]
+}
+  </script>
 <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta content="#0A0B0F" name="theme-color"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -63,11 +110,10 @@
 <p class="f-eyebrow">Alat percuma · e-Invois LHDN</p>
 <h1 class="f-h1">Penyemak TIN dan medan e-Invois</h1>
 <p class="f-lead">Masukkan TIN, ID, nombor telefon dan e-mel pembeli seperti yang akan dimasukkan dalam e-Invois. Lihat yang mana akan ditolak atau ditandakan Tidak Sah (Invalid) oleh LHDN, dan cara membaiki setiap satu sebelum anda menghantar. Semuanya berjalan dalam pelayar anda; apa sahaja yang anda taip tidak dihantar ke mana-mana.</p>
-      </div>
-    </section>
-
-    <section class="f-section f-tool-section">
-      <div class="f-container">
+</div>
+</section>
+<section class="f-section f-tool-section">
+<div class="f-container">
 <div class="tin">
 <form autocomplete="off" class="f-form" id="tinForm" novalidate=""><input name="language" type="hidden" value="Bahasa Malaysia"/>
 <div class="f-field">
@@ -191,6 +237,7 @@
 </table>
 </div>
 <div class="f-prose">
+<p>Mengeluarkan e-Invois kepada diri sendiri bagi pembekal asing atau individu? <a href="../blog/self-billed-einvoice-malaysia-guide.html">Panduan e-Invois kendiri</a> kami menyenaraikan sembilan transaksi yang dibenarkan LHDN, tarikh akhir dan bila anda boleh menyatukannya.</p>
 <h3>Mengapa LHDN menerima sesetengah kesilapan, kemudian menandakan e-Invois Tidak Sah</h3>
 <p>LHDN menyemak e-Invois dalam dua peringkat. Semasa anda menghantar, ia menyemak struktur: medan wajib, panjang dan format. Nombor telefon "N/A" gagal di sini, dan dokumen ditolak serta-merta.</p>
 <p>Dokumen yang lulus diterima dan kemudian disahkan berdasarkan rekod dan peraturan LHDN sendiri, termasuk TIN am yang mana boleh digunakan bersama ID yang mana. TIN am di sebelah BRN, atau EI00000000010 pada invois biasa tanpa ID pembeli, melepasi peringkat pertama dan kembali sebagai Tidak Sah sejurus kemudian.</p>
@@ -199,7 +246,7 @@
 <div class="f-head" style="margin-top: 56px"><h2 class="f-h2">Soalan lazim</h2></div>
 <div class="f-faq"><details><summary>TIN apa yang saya gunakan bagi pembeli yang tiada TIN?</summary><div>Gunakan salah satu TIN am LHDN. Bagi individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, gunakan EI00000000010 bersama nombor itu. Bagi individu asing yang hanya mempunyai pasport, atau pembeli asing pada jualan eksport, gunakan EI00000000020. Bagi badan kerajaan atau berkanun, gunakan EI00000000040. Perniagaan Malaysia yang memberikan nombor pendaftarannya tidak boleh menggunakan EI00000000010: minta TIN sendiri daripadanya.</div></details><details><summary>Apakah EI00000000010?</summary><div>TIN orang awam LHDN. Ia digunakan pada e-Invois kepada individu Malaysia yang hanya memberikan nombor MyKad atau MyTentera, atau pemegang MyPR atau MyKAS, dan pada e-Invois disatukan sebagai TIN pembeli, dengan ID pembeli "NA". Di sebelah nombor pendaftaran perniagaan, atau pada invois biasa tanpa ID pembeli, LHDN menerima penghantaran itu dan kemudian menandakan e-Invois Tidak Sah.</div></details><details><summary>Mengapa e-Invois saya ditolak kerana nombor telefon?</summary><div>Nombor telefon adalah wajib, dan LHDN menolak nombor yang kurang daripada 8 aksara. "N/A" dan "-" gagal semakan itu. Tulis nombor dengan kod negara, seperti +60123456789. Pada e-Invois disatukan, apabila pembeli ialah orang awam, pemegang tempat LHDN ialah "NA", tanpa garis miring.</div></details><details><summary>Bolehkah e-Invois disatukan melebihi RM10,000?</summary><div>Ya, dari segi jumlah. Peraturan RM10,000 adalah tentang jualan tunggal: mana-mana satu transaksi melebihi RM10,000 memerlukan e-Invois sendiri dan tidak boleh dimasukkan dalam e-Invois disatukan. Perniagaan Fasa 4 dalam tempoh kelonggaran, yang berlangsung hingga 31 Disember 2027, boleh menyatukan semua jualan mereka, termasuk yang melebihi RM10,000.</div></details><details><summary>Adakah semakan ini memberitahu saya TIN itu sebenar?</summary><div>Tidak. Ia menyemak format dan peraturan LHDN tentang TIN yang mana digunakan bersama ID yang mana. Hanya LHDN boleh mengesahkan bahawa TIN berdaftar dan sepadan dengan nombor ID. Pembeli boleh mencari TIN mereka dalam MyTax, dan sistem yang disambungkan ke MyInvois boleh menyemak pasangan TIN dan ID dengan API Validate TIN LHDN sebelum menghantar.</div></details></div>
 <div class="f-callout f-callout--tip" style="margin-top: 40px"><span class="f-callout__label">Sebelum setiap penghantaran</span>
-          Platform e-Invois kami menyemak peraturan TIN am dan RM10,000 pada setiap invois sebelum ia sampai ke LHDN, menyimpan resit walk-in untuk e-Invois disatukan hujung bulan anda, dan meletakkan NA LHDN apabila pembeli walk-in tidak memberikan nombor telefon. <a href="einvoice.html">Lihat platform e-Invois →</a> Tidak pasti sama ada anda perlu e-Invois? <a href="e-invoice-checker.html">Semak dengan tiga soalan →</a> Perlukan kod MSIC penjual? <a href="msic-code-lookup.html">Cari di sini →</a></div>
+          Platform e-Invois kami menyemak peraturan TIN am dan RM10,000 pada setiap invois sebelum ia sampai ke LHDN, menyimpan resit walk-in untuk e-Invois disatukan hujung bulan anda, dan meletakkan NA LHDN apabila pembeli walk-in tidak memberikan nombor telefon. <a href="einvoice.html">Lihat platform e-Invois →</a> Tidak pasti sama ada anda perlu e-Invois? <a href="e-invoice-checker.html">Semak dalam tiga soalan →</a> Perlukan kod MSIC penjual? <a href="msic-code-lookup.html">Cari di sini →</a> Sudah ditolak dengan kod seperti ERR237? <a href="../myinvois-error-codes.html">Lihat maksudnya →</a></div>
 </div>
 </section>
 </main>
