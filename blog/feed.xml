@@ -8,13 +8,26 @@
     <link>https://steadydevs.com/blog/</link>
     <description>Expert insights on maintaining, stabilizing, and improving legacy .NET systems. Practical tips and real-world case studies from 11+ years of production experience.</description>
     <language>en-my</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="https://steadydevs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://steadydevs.com/images/SteadyDevsLogo.svg</url>
       <title>SteadyDevs Blog</title>
       <link>https://steadydevs.com/blog/</link>
     </image>
+
+    <item>
+      <title>One Page per Branch: Build WordPress Location Pages from a Spreadsheet</title>
+      <link>https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html</link>
+      <description>Forty branches, forty pages, one sheet. Write the page once with {{City}} placeholders, file each page under its state, and update them all by editing the sheet.</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html</guid>
+      <dc:creator>SteadyDevs</dc:creator>
+      <category>WordPress</category>
+      <category>SteadyPost</category>
+      <category>Local SEO</category>
+      <category>Product</category>
+    </item>
 
     <item>
       <title>Setting Up E-Invoicing: When a Guided Setup Is Enough and When You Need a System Connection</title>

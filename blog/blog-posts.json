@@ -16673,7 +16673,7 @@
       "Product"
     ],
     "author": "SteadyDevs",
-    "published": false,
+    "published": true,
     "heroImage": "images/blog/steadypost-location-pages-cover.svg",
     "heroImageAlt": "A spreadsheet of branches in a parent-and-child tree becoming published WordPress pages",
     "seoTitle": "Bulk Create WordPress Location Pages from Excel",

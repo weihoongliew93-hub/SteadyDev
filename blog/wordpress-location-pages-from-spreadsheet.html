@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-design="f">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Bulk Create WordPress Location Pages from Excel | SteadyDevs</title>
+  <meta name="description" content="Create one WordPress page per branch, city or service from a spreadsheet: a page template with {{City}} placeholders, parent pages, SEO fields and safe re-imports. Free plugin.">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.svg">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html">
+  <meta property="og:title" content="Bulk Create WordPress Location Pages from Excel">
+  <meta property="og:description" content="Create one WordPress page per branch, city or service from a spreadsheet: a page template with {{City}} placeholders, parent pages, SEO fields and safe re-imports. Free plugin.">
+  <meta property="og:image" content="https://steadydevs.com/images/blog/steadypost-location-pages-cover.png">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bulk Create WordPress Location Pages from Excel">
+  <meta name="twitter:description" content="Create one WordPress page per branch, city or service from a spreadsheet: a page template with {{City}} placeholders, parent pages, SEO fields and safe re-imports. Free plugin.">
+  <meta name="twitter:image" content="https://steadydevs.com/images/blog/steadypost-location-pages-cover.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html">
+  
+  <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../images/blog/steadypost-location-pages-cover.svg" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/f.css?v=ca0c2163">
+  <link rel="stylesheet" href="blog-styles.css?v=133092a1">
+  
+  <!-- Enhanced Article Schema (BlogPosting) with AI-friendly fields -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "One Page per Branch: Build WordPress Location Pages from a Spreadsheet",
+    "alternativeHeadline": "Forty branches, forty pages, one sheet. Write the page once with {{City}} placeholders, file each page under i",
+    "image": "https://steadydevs.com/images/blog/steadypost-location-pages-cover.png",
+    "datePublished": "2026-12-18T00:00:00+08:00",
+    "dateModified": "2026-12-18T00:00:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://steadydevs.com/images/SteadyDevsLogo.svg"
+      }
+    },
+    "description": "Create one WordPress page per branch, city or service from a spreadsheet: a page template with {{City}} placeholders, parent pages, SEO fields and safe re-imports. Free plugin.",
+    "articleSection": "Software Development",
+    "articleBody": "Forty branches, forty pages, one sheet. Write the page once with {{City}} placeholders, file each page under its state, and update them all by editing the sheet.",
+    "wordCount": 558,
+    "inLanguage": "en-MY",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "WordPress"
+      },
+      {
+        "@type": "Thing",
+        "name": "SteadyPost"
+      },
+      {
+        "@type": "Thing",
+        "name": "Local SEO"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "SoftwareApplication",
+        "name": ".NET Framework"
+      }
+    ],
+    "keywords": "wordpress, steadypost, local seo, product",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".blog-hero h1", ".blog-content h2", ".blog-content p"]
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Won't 40 near-identical pages hurt SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pages that only swap the city name are thin. Give each one real local facts: address, hours, directions, a landmark, staff or photos. The template handles the layout; the sheet holds what is different."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work with my theme or page builder?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The page body is ordinary post content: text, Markdown or HTML, including block-editor markup. Set a page template from a column if your theme has a special layout for location pages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Page templates, parent pages, dry run and undo are all in the free plugin on WordPress.org."
+        }
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Article Metadata -->
+  <meta property="article:published_time" content="2026-12-18T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00+08:00">
+  <meta property="article:author" content="SteadyDevs">
+  <meta property="article:section" content="Software Development">
+  <meta property="article:tag" content="WordPress, SteadyPost, Local SEO, Product">
+  
+  <!-- Alternate Language Tags -->
+  <link rel="alternate" hreflang="en-my" href="https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html" />
+  <link rel="alternate" hreflang="en" href="https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html" />
+  
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5LRWB31H8T');
+    // Fetched after the page has loaded, so it never competes with the content; calls
+    // made before then wait in dataLayer and are sent when it arrives.
+    addEventListener('load', function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LRWB31H8T';
+      document.head.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <a class="f-skip" href="#main">Skip to content</a>
+  <div id="sd-site-nav"></div>
+  <script src="../assets/site-nav.js?v=10"></script>
+  <div id="sd-legacy-stubs" hidden><button id="menuToggle" type="button"></button><nav id="mainNav"></nav><div id="navOverlay"></div><div id="stickyCta"></div><button id="backToTop" type="button"></button></div>
+
+  <!-- Post header: the site's navy hero band (f.css), so posts match the rest of the site. -->
+  <section class="f-glow-top blog-hero">
+    <div class="f-container f-page-hero">
+      <nav class="f-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>One Page per Branch: Build WordPress Location Pages from a Spreadsheet</span>
+      </nav>
+      <h1 class="f-h1">One Page per Branch: Build WordPress Location Pages from a Spreadsheet</h1>
+      <p class="f-note">December 18, 2026 · 5 min read</p>
+    </div>
+  </section>
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://steadydevs.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://steadydevs.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "One Page per Branch: Build WordPress Location Pages from a Spreadsheet",
+        "item": "https://steadydevs.com/blog/wordpress-location-pages-from-spreadsheet.html"
+      }
+    ]
+  }
+  </script>
+
+  <div class="f-container blog-layout">
+    <!-- TOC toggle for narrower screens -->
+    <button type="button" class="toc-toggle-btn" id="tocToggle" aria-label="Show table of contents" aria-controls="blogToc">On this page</button>
+    
+    <!-- Table of Contents -->
+    <aside class="blog-toc" id="blogToc" style="display: none;">
+      <div class="blog-toc-title">On This Page</div>
+      <ul class="blog-toc-list" id="tocList"></ul>
+    </aside>
+    
+    <main class="blog-content" id="main">
+      <article>
+        <img src="../images/blog/steadypost-location-pages-cover.svg" alt="A spreadsheet of branches in a parent-and-child tree becoming published WordPress pages" class="blog-hero-image" width="1200" height="630" fetchpriority="high" decoding="async">
+        <p>A business with 40 branches needs 40 pages. Each one says the same things: where it is, when it opens, how to get there. People search for "tuition centre Shah Alam", not for your brand, so each branch page is worth having.</p>
+<p>Building them by hand takes days. Keeping them right takes longer: change the opening hours and someone has to edit 40 pages.</p>
+<p>The fix is to keep the facts in a spreadsheet and let WordPress build the pages from it. Here's how, with <a href="../steadypost.html">SteadyPost</a>, our free import plugin.</p>
+<p><iframe src="https://www.youtube-nocookie.com/embed/qUxrzXovyUQ?rel=0" title="SteadyPost demo: spreadsheet to WordPress pages in one minute" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe></p>
+<h2>1. Put the facts in a sheet</h2>
+<p>One row per branch. Only the facts, not the page copy:</p>
+<ul><li><strong>Title</strong>: Petaling Jaya</li><li><strong>Parent</strong>: locations/selangor</li><li><strong>City</strong>, <strong>Address</strong>, <strong>Hours</strong>, <strong>Phone</strong></li><li><strong>Landmark</strong> (optional): Jaya One</li></ul>
+<h2>2. Write the page once</h2>
+<p>Under SteadyPost → Settings → Page templates, write the page with column names in double braces. Every row fills in its own values.</p>
+<ul><li><code>{{City}}</code> is replaced by that row's City.</li><li><code>{{Hours|9 am to 6 pm}}</code> uses the text after the bar when the cell is empty.</li><li><code>{{#Landmark}}Five minutes from {{Landmark}}.{{/Landmark}}</code> appears only on rows that have a landmark.</li></ul>
+<p>The same works for the title, slug, excerpt, and SEO title and description, so each page gets its own search snippet: <code>Tuition centre in {{City}}, open {{Hours}}</code>.</p>
+<div class="tip-box"><p>A row's own cell always wins. Give your flagship branch hand-written copy in the Content column and let the template fill the rest.</p></div>
+<h2>3. Build the tree</h2>
+<p>The Parent column files each page under another, by title, slug or path. Rows are read top to bottom, so a parent created higher up in the same sheet is found. One sheet builds <code>/locations/selangor/petaling-jaya/</code> and every level above it.</p>
+<h2>4. Dry run, then import</h2>
+<p>Upload the sheet and press <strong>Dry run</strong>. It lists every page that would be created and flags anything odd, such as a parent it can't find. Nothing is saved. When it looks right, press <strong>Run import</strong>. If something is off afterwards, undo the whole run from History.</p>
+<h2>5. Change the sheet, not the pages</h2>
+<p>New hours? Edit the sheet and import it again. SteadyPost updates the same 40 pages instead of creating 40 more, and skips rows that haven't changed. Closed a branch? Delete its row and choose whether its page goes back to draft or into the Trash.</p>
+<p>Moving hundreds of existing pages rather than building new ones? See <a href="import-wordpress-posts-from-excel-without-duplicates.html">moving 800 pages into WordPress without duplicates</a>.</p>
+
+          <div class="cta-box">
+            <h3>Try it in your browser</h3>
+            <p>Press Live Preview on the plugin page: a demo site opens with a sheet of branch pages already loaded. Press Run import and watch the tree appear. Nothing to install.</p>
+            <a href="https://wordpress.org/plugins/steadypost/" class="f-btn f-btn--primary cta-button">Open SteadyPost on WordPress.org</a>
+          </div>
+
+          <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+              <div class="faq-item" data-faq-index="0">
+                <div class="faq-question">
+                  <span class="faq-question-text">Won't 40 near-identical pages hurt SEO?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Pages that only swap the city name are thin. Give each one real local facts: address, hours, directions, a landmark, staff or photos. The template handles the layout; the sheet holds what is different.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="1">
+                <div class="faq-question">
+                  <span class="faq-question-text">Does it work with my theme or page builder?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>The page body is ordinary post content: text, Markdown or HTML, including block-editor markup. Set a page template from a column if your theme has a special layout for location pages.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="2">
+                <div class="faq-question">
+                  <span class="faq-question-text">Is it free?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes. Page templates, parent pages, dry run and undo are all in the free plugin on WordPress.org.</p>
+                </div>
+              </div>
+            
+          </div>
+
+        
+      <aside class="f-callout f-callout--tip blog-product-callout">
+        <span class="f-callout__label">Importing posts or pages from a spreadsheet?</span>
+        <p>SteadyPost is a free WordPress plugin that turns Excel or CSV rows into posts and pages, with a dry run, re-imports that never duplicate, and one-click undo. <a href="../steadypost.html">See SteadyPost &rarr;</a></p>
+      </aside>
+      </article>
+      
+      
+    <div id="relatedArticles" data-current-post="wordpress-location-pages-from-spreadsheet" data-current-tags='["WordPress","SteadyPost","Local SEO","Product"]'><section class="related-posts-section"><h2 class="related-posts-title">Continue reading</h2><div class="f-grid related-posts-grid"><a href="import-wordpress-posts-from-excel-without-duplicates.html" class="f-card f-card--link related-card"><img src="../images/blog/steadypost-spreadsheet-import-cover.svg" alt="Cover graphic of a spreadsheet of location pages becoming published WordPress posts, with a dry run and undo" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Moving 800 Pages into WordPress from a Spreadsheet, Without Duplicates or Regrets</h3><p class="f-card__text">Bulk imports go wrong in three predictable ways: duplicates when you run them twice, half-finished runs you can't undo, ...</p><div class="f-tags"><span class="f-tag">WordPress</span><span class="f-tag">SteadyPost</span></div><div class="f-card__foot related-card__foot"><span>8 min read</span><span>Read article →</span></div></a><a href="wordpress-site-broke-after-update-what-changed.html" class="f-card f-card--link related-card"><img src="../images/blog/upkeep-check-what-changed-cover.svg" alt="Cover graphic of a timeline showing a plugin update followed four minutes later by a fatal error" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Your WordPress Site Broke After an Update. Which One?</h3><p class="f-card__text">When a WordPress site stops working, the first question is always the same: what changed? Most sites can't answer it. Up...</p><div class="f-tags"><span class="f-tag">WordPress</span><span class="f-tag">Product</span></div><div class="f-card__foot related-card__foot"><span>7 min read</span><span>Read article →</span></div></a><a href="why-every-booking-needs-approval-venue-booking-plugin.html" class="f-card f-card--link related-card"><img src="../images/blog/approval-workflow-cover.svg" alt="Cover graphic of three booking requests marked pending, approved and rejected" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Nothing Is Confirmed Until You Say So: Why Every Booking Needs Approval</h3><p class="f-card__text">Some venue owners push back when they hear every booking in SteadyDevs Venue Booking needs their approval. Here's why we...</p><div class="f-tags"><span class="f-tag">WordPress</span><span class="f-tag">Product</span></div><div class="f-card__foot related-card__foot"><span>6 min read</span><span>Read article →</span></div></a></div></section></div>
+    </main>
+  </div>
+
+  <section class="f-section--line f-glow-bottom">
+    <div class="f-container f-cta">
+      <h2 class="f-h2">Running into this in your own system?</h2>
+      <p>Tell us what's going on. A senior engineer will reply with a written assessment, at no cost.</p>
+      <div class="f-actions">
+        <a class="f-btn f-btn--primary f-btn--glow" href="../contact.html">Book a consultation</a>
+        <a class="f-btn f-btn--secondary" href="index.html">More articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ff">
+      <div class="f-container">
+        <div class="ff__grid">
+          <div class="ff__brand">
+            <a href="../index.html" class="fh__logo"><svg class="fh__mark" viewBox="1 5 23 30" aria-hidden="true" focusable="false"><rect class="sd-b1" x="2" y="24" width="10" height="10" rx="2"/><rect class="sd-b2" x="13" y="18" width="10" height="16" rx="2"/><rect class="sd-b3" x="2" y="12" width="10" height="10" rx="2"/><rect class="sd-b4" x="13" y="6" width="10" height="10" rx="2"/></svg>SteadyDevs</a>
+            <p>Software and engineering for systems Malaysian businesses can't afford to lose.</p>
+          </div>
+          <div class="ff__col">
+            <h2>Offerings</h2>
+            <ul>
+              <li><a href="../solutions.html">Engineering services</a></li>
+              <li><a href="../einvoice.html">EInvoice Platform</a></li>
+              <li><a href="../venue-booking.html">Venue Booking</a></li>
+              <li><a href="../steadypost.html">SteadyPost</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../portfolio.html">Case studies</a></li>
+              <li><a href="../blog/index.html">Blog</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>More</h2>
+            <ul>
+              <li><a href="../pricing-terms.html">Pricing terms</a></li>
+              <li><a href="../my-account.html">My account</a></li>
+              <li><a href="https://www.linkedin.com/company/steadydevs">LinkedIn</a></li><li><a href="https://www.instagram.com/steady_devs/">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCdZSnrJHX-vrr2dq8cI8Ilw">YouTube</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Free tools</h2>
+            <ul>
+              <li><a href="../e-invoice-checker.html">Do I need to e-invoice?</a></li>
+              <li><a href="../msic-code-lookup.html">MSIC code lookup</a></li>
+              <li><a href="../microsoft-end-of-support-lookup.html">End-of-support lookup</a></li>
+              <li><a href="../legacy-system-risk-scorecard.html">Risk scorecard</a></li>
+              <li><a href="../free-tools.html">All free tools &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ff__base">
+          <span>&copy; 2026 Steady Devs Solutions · SSM 202603092285</span>
+          <span>Malaysia · Singapore</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // Generate Table of Contents
+    function generateTableOfContents() {
+      const content = document.querySelector('.blog-content article');
+      const headings = content.querySelectorAll('h2, h3');
+      const tocList = document.getElementById('tocList');
+      const tocContainer = document.getElementById('blogToc');
+      
+      if (headings.length === 0) {
+        return;
+      }
+      
+      // Add IDs to headings
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          heading.id = `heading-${index}`;
+        }
+      });
+      
+      // Build TOC
+      let tocHTML = '';
+      headings.forEach((heading) => {
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        const id = heading.id;
+        
+        tocHTML += `
+          <li class="blog-toc-item blog-toc-item-${level}">
+            <a href="#${id}" class="blog-toc-link" data-target="${id}">${text}</a>
+          </li>
+        `;
+      });
+      
+      tocList.innerHTML = tocHTML;
+      tocContainer.style.display = 'block';
+      
+      const tocToggleBtn = document.getElementById('tocToggle');
+      if (window.innerWidth < 1100) {
+        tocToggleBtn.style.display = 'block';
+      }
+      
+      // Smooth scrolling
+      const tocLinks = tocList.querySelectorAll('.blog-toc-link');
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth < 1100) {
+              tocContainer.classList.remove('toc-visible');
+            }
+          }
+        });
+      });
+      
+      setupScrollTracking(headings);
+    }
+    
+    function setupScrollTracking(headings) {
+      const tocLinks = document.querySelectorAll('.blog-toc-link');
+      const tocContainer = document.getElementById('blogToc');
+      
+      function updateActiveLink() {
+        const scrollPosition = window.scrollY + 120;
+        let currentHeading = null;
+        
+        headings.forEach((heading) => {
+          const headingTop = heading.offsetTop;
+          if (scrollPosition >= headingTop) {
+            currentHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => link.classList.remove('active'));
+        
+        if (currentHeading) {
+          const activeLink = document.querySelector(`[data-target="${currentHeading.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            
+            // Auto-scroll TOC to keep active link visible
+            const tocRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const tocScrollTop = tocContainer.scrollTop;
+            
+            // Check if active link is above visible area
+            if (linkRect.top < tocRect.top) {
+              tocContainer.scrollTop = tocScrollTop - (tocRect.top - linkRect.top) - 20;
+            }
+            // Check if active link is below visible area
+            else if (linkRect.bottom > tocRect.bottom) {
+              tocContainer.scrollTop = tocScrollTop + (linkRect.bottom - tocRect.bottom) + 20;
+            }
+          }
+        }
+      }
+      
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      
+      updateActiveLink();
+    }
+    
+    // FAQ Toggle
+    function setupFaqToggles() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+
+    navOverlay.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    
+    // Close mobile menu when a nav link is clicked
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+    
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // TOC Toggle for Mobile/Tablet
+    const tocToggleBtn = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('blogToc');
+    
+    if (tocToggleBtn) {
+      tocToggleBtn.addEventListener('click', () => {
+        tocContainer.classList.toggle('toc-visible');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 1100 && 
+            !tocContainer.contains(e.target) && 
+            !tocToggleBtn.contains(e.target) &&
+            tocContainer.classList.contains('toc-visible')) {
+          tocContainer.classList.remove('toc-visible');
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1100) {
+          tocToggleBtn.style.display = 'none';
+          tocContainer.classList.remove('toc-visible');
+        } else if (tocContainer.style.display === 'block') {
+          tocToggleBtn.style.display = 'block';
+        }
+      });
+    }
+    
+    // Initialize
+    generateTableOfContents();
+    setupFaqToggles();
+  </script>
+  
+  <!-- Dynamic Related Posts -->
+  <script src="related-posts.js"></script>
+</body>
+</html>
