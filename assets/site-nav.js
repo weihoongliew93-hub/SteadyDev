@@ -338,6 +338,7 @@
 (function () {
   function linkEvent(href) {
     if (/^mailto:/i.test(href)) return ['contact_email_click', { method: 'email' }];
+    if (/^https:\/\/wa\.me\//i.test(href)) return ['contact_whatsapp_click', { method: 'whatsapp' }];
     if (/^https:\/\/checkout\.freemius\.com\//i.test(href)) return ['checkout_click', { product: 'venue_booking' }];
     var plugin = href.match(/^https:\/\/wordpress\.org\/plugins\/([a-z0-9-]+)\/?$/i);
     if (plugin) return ['plugin_download_click', { product: plugin[1] }];
