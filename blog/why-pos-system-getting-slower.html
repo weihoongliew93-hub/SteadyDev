@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-design="f">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Why Your POS System Gets Slower (And How to Fix It) | SteadyDevs</title>
+  <meta name="description" content="A slow POS is usually an unmaintained database, not an old system. The five usual causes, how to find the slowdown, and when to optimise or replace.">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon.svg">
+  
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://steadydevs.com/blog/why-pos-system-getting-slower.html">
+  <meta property="og:title" content="Why Your POS System Gets Slower (And How to Fix It)">
+  <meta property="og:description" content="A slow POS is usually an unmaintained database, not an old system. The five usual causes, how to find the slowdown, and when to optimise or replace.">
+  <meta property="og:image" content="https://steadydevs.com/images/blog/pos-slower-cover.png">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Your POS System Gets Slower (And How to Fix It)">
+  <meta name="twitter:description" content="A slow POS is usually an unmaintained database, not an old system. The five usual causes, how to find the slowdown, and when to optimise or replace.">
+  <meta name="twitter:image" content="https://steadydevs.com/images/blog/pos-slower-cover.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://steadydevs.com/blog/why-pos-system-getting-slower.html">
+  
+  <script>(function(){var t;try{t=localStorage.getItem("sd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../images/blog/pos-slower-cover.svg" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/f.css?v=ca0c2163">
+  <link rel="stylesheet" href="blog-styles.css?v=133092a1">
+  
+  <!-- Enhanced Article Schema (BlogPosting) with AI-friendly fields -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why Your POS System Gets Slower Every Month (And How to Fix It)",
+    "alternativeHeadline": "A POS that was quick on day one and crawls three years later usually isn't broken. It's carrying every transac",
+    "image": "https://steadydevs.com/images/blog/pos-slower-cover.png",
+    "datePublished": "2026-12-22T00:00:00+08:00",
+    "dateModified": "2026-12-22T00:00:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SteadyDevs",
+      "url": "https://steadydevs.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://steadydevs.com/images/SteadyDevsLogo.svg"
+      }
+    },
+    "description": "A slow POS is usually an unmaintained database, not an old system. The five usual causes, how to find the slowdown, and when to optimise or replace.",
+    "articleSection": "Business Systems",
+    "articleBody": "A POS that was quick on day one and crawls three years later usually isn't broken. It's carrying every transaction it ever recorded with nobody looking after the database underneath. Here are the usual causes, and how to tell whether it needs maintenance or replacing.",
+    "wordCount": 822,
+    "inLanguage": "en-MY",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "POS Systems"
+      },
+      {
+        "@type": "Thing",
+        "name": "Performance"
+      },
+      {
+        "@type": "Thing",
+        "name": "Database"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "SoftwareApplication",
+        "name": ".NET Framework"
+      }
+    ],
+    "keywords": "pos systems, performance, database, retail",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://steadydevs.com/blog/why-pos-system-getting-slower.html"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".blog-hero h1", ".blog-content h2", ".blog-content p"]
+    }
+  }
+  </script>
+  
+  <!-- HowTo Schema for Guide Content -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Why Your POS System Gets Slower Every Month (And How to Fix It)",
+    "description": "A POS that was quick on day one and crawls three years later usually isn't broken. It's carrying every transaction it ever recorded with nobody looking after the database underneath. Here are the usual causes, and how to tell whether it needs maintenance or replacing.",
+    "image": "https://steadydevs.com/images/blog/pos-slower-cover.png",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "1. Years of transaction history in the same tables",
+        "text": "1. Years of transaction history in the same tables",
+        "position": 1
+      },
+      {
+        "@type": "HowToStep",
+        "name": "2. Indexes that have fragmented or were never there",
+        "text": "2. Indexes that have fragmented or were never there",
+        "position": 2
+      },
+      {
+        "@type": "HowToStep",
+        "name": "3. Transaction log files growing unchecked",
+        "text": "3. Transaction log files growing unchecked",
+        "position": 3
+      },
+      {
+        "@type": "HowToStep",
+        "name": "4. Temporary data that never gets cleaned up",
+        "text": "4. Temporary data that never gets cleaned up",
+        "position": 4
+      },
+      {
+        "@type": "HowToStep",
+        "name": "5. No maintenance schedule at all",
+        "text": "5. No maintenance schedule at all",
+        "position": 5
+      }
+    ]
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will a faster server fix a slow POS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sometimes, for a while. If the cause is unmaintained indexes or a growing database, the slowdown comes back as the data keeps growing. It's better to find the cause first and upgrade hardware only if the numbers show you need to."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to delete old transactions to speed things up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. You need those records for tax, audits and e-invoicing. Old data can be moved to archive tables the checkout doesn't read, which gives the same speed benefit without losing anything."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should database maintenance run?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the system, but typically statistics and index maintenance weekly, log backups many times a day for databases in full recovery, and integrity checks weekly, all outside trading hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this be done without closing the shop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most of it can, by scheduling the work outside trading hours. Larger one-off jobs, such as the first archive of years of history, are planned for a quiet night with a tested rollback."
+        }
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Article Metadata -->
+  <meta property="article:published_time" content="2026-12-22T00:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-22T00:00:00+08:00">
+  <meta property="article:author" content="SteadyDevs">
+  <meta property="article:section" content="Business Systems">
+  <meta property="article:tag" content="POS Systems, Performance, Database, Retail">
+  
+  <!-- Alternate Language Tags -->
+  <link rel="alternate" hreflang="en-my" href="https://steadydevs.com/blog/why-pos-system-getting-slower.html" />
+  <link rel="alternate" hreflang="en" href="https://steadydevs.com/blog/why-pos-system-getting-slower.html" />
+  
+  <!-- Google Analytics -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5LRWB31H8T');
+    // Fetched after the page has loaded, so it never competes with the content; calls
+    // made before then wait in dataLayer and are sent when it arrives.
+    addEventListener('load', function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LRWB31H8T';
+      document.head.appendChild(s);
+    });
+  </script>
+</head>
+<body>
+  <a class="f-skip" href="#main">Skip to content</a>
+  <div id="sd-site-nav"></div>
+  <script src="../assets/site-nav.js?v=11"></script>
+  <div id="sd-legacy-stubs" hidden><button id="menuToggle" type="button"></button><nav id="mainNav"></nav><div id="navOverlay"></div><div id="stickyCta"></div><button id="backToTop" type="button"></button></div>
+
+  <!-- Post header: the site's navy hero band (f.css), so posts match the rest of the site. -->
+  <section class="f-glow-top blog-hero">
+    <div class="f-container f-page-hero">
+      <nav class="f-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>Why Your POS System Gets Slower Every Month (And How to Fix It)</span>
+      </nav>
+      <h1 class="f-h1">Why Your POS System Gets Slower Every Month (And How to Fix It)</h1>
+      <p class="f-note">December 22, 2026 · 8 min read</p>
+    </div>
+  </section>
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://steadydevs.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://steadydevs.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Why Your POS System Gets Slower Every Month (And How to Fix It)",
+        "item": "https://steadydevs.com/blog/why-pos-system-getting-slower.html"
+      }
+    ]
+  }
+  </script>
+
+  <div class="f-container blog-layout">
+    <!-- TOC toggle for narrower screens -->
+    <button type="button" class="toc-toggle-btn" id="tocToggle" aria-label="Show table of contents" aria-controls="blogToc">On this page</button>
+    
+    <!-- Table of Contents -->
+    <aside class="blog-toc" id="blogToc" style="display: none;">
+      <div class="blog-toc-title">On This Page</div>
+      <ul class="blog-toc-list" id="tocList"></ul>
+    </aside>
+    
+    <main class="blog-content" id="main">
+      <article>
+        <img src="../images/blog/pos-slower-cover.svg" alt="Cover graphic of a checkout response-time chart climbing month after month" class="blog-hero-image" width="1200" height="630" fetchpriority="high" decoding="async">
+        <p>It starts small. The end-of-day report takes a little longer. Searching for a customer pauses for a second. Then one busy Saturday the checkout hangs while a queue builds, and someone suggests the system is "just old".</p>
+<p>Age is rarely the real cause. A POS system slows down because its database grows every day and, in most small businesses, nobody is maintaining it. The good news is that this is usually fixable without replacing anything.</p>
+<h2>The five usual causes</h2>
+<h3>1. Years of transaction history in the same tables</h3>
+<p>Every sale, line item, payment and stock movement is kept. After a few years, the tables the checkout reads from can hold millions of rows, most of which nobody needs day to day. Queries that were instant on a small table now have far more to search.</p>
+<h3>2. Indexes that have fragmented or were never there</h3>
+<p>Indexes are what let a database find a record without reading the whole table. With constant inserts and updates they become fragmented, and statistics the database uses to plan queries go stale. Some systems were also shipped without the indexes that real-world use turned out to need.</p>
+<h3>3. Transaction log files growing unchecked</h3>
+<p>On SQL Server, a database set to the full recovery model keeps every change in its log until a log backup is taken. If nobody set those backups up, the log grows until the disk is nearly full, and a full disk slows everything down before it stops it.</p>
+<h3>4. Temporary data that never gets cleaned up</h3>
+<p>Suspended bills, abandoned carts, staging tables from imports, old sync queues: many POS systems create working data that was meant to be cleared and never is.</p>
+<h3>5. No maintenance schedule at all</h3>
+<p>Behind all four is the same gap. Databases need routine care: index and statistics maintenance, log backups, integrity checks, and someone watching disk space. In many businesses the vendor installed the system and that was the last time anyone looked.</p>
+<div class="warning-box"><p><strong>Don't let anyone "clean up" by deleting old sales.</strong> Transaction records are needed for tax, audits and e-invoicing. Old data should be archived to tables or a database the checkout doesn't read, not deleted, and only after a tested backup.</p></div>
+<h2>How to tell where the slowdown is</h2>
+<ol><li><strong>Write down what's slow and when.</strong> "Checkout on busy afternoons" points somewhere different from "the monthly report".</li><li><strong>Check disk space</strong> on the server and the size of the database and log files.</li><li><strong>Look at the slowest queries.</strong> SQL Server and most other databases can show which queries take the most time. Usually a handful cause most of the pain.</li><li><strong>Check whether any maintenance jobs exist</strong> and when they last ran successfully.</li><li><strong>Check the hardware last,</strong> not first. A faster server hides the problem for a while; the database keeps growing.</li></ol>
+<div class="tip-box"><p><strong>Before anyone changes the database, test a restore.</strong> Index rebuilds and archiving are routine work, but they're still changes to the data your business runs on. <a href="backup-restore-testing-legacy-systems.html">Your backup isn't a backup until you've restored it.</a></p></div>
+<h2>Optimise or replace?</h2>
+<p>Optimising is the right call far more often than people expect. Archiving old data, fixing a few indexes and setting up a maintenance schedule commonly brings a slow system back to how it felt when it was new, for a fraction of the cost of a replacement.</p>
+<p>Replacement starts to make sense when the slowdown is only one of several problems: the vendor no longer supports it, it can't connect to e-invoicing or payment providers, or it runs on a platform that's out of support. We wrote about that last case in <a href="windows-server-sql-server-2016-end-of-support.html">our post on the 2016 end-of-support deadlines</a>. For the bigger decision, see <a href="legacy-system-saved-honest-assessment-framework.html">how to know if your legacy system can be saved</a>.</p>
+
+          <div class="cta-box">
+            <h3>Is Your POS Slowing Down?</h3>
+            <p>We find what's actually making it slow, fix the database safely after a tested backup, and set up the maintenance it should have had from the start.</p>
+            <a href="../contact.html" class="f-btn f-btn--primary cta-button">Get a Free Assessment</a>
+          </div>
+
+          <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+              <div class="faq-item" data-faq-index="0">
+                <div class="faq-question">
+                  <span class="faq-question-text">Will a faster server fix a slow POS?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Sometimes, for a while. If the cause is unmaintained indexes or a growing database, the slowdown comes back as the data keeps growing. It's better to find the cause first and upgrade hardware only if the numbers show you need to.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="1">
+                <div class="faq-question">
+                  <span class="faq-question-text">Is it safe to delete old transactions to speed things up?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>No. You need those records for tax, audits and e-invoicing. Old data can be moved to archive tables the checkout doesn't read, which gives the same speed benefit without losing anything.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="2">
+                <div class="faq-question">
+                  <span class="faq-question-text">How often should database maintenance run?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>It depends on the system, but typically statistics and index maintenance weekly, log backups many times a day for databases in full recovery, and integrity checks weekly, all outside trading hours.</p>
+                </div>
+              </div>
+            
+              <div class="faq-item" data-faq-index="3">
+                <div class="faq-question">
+                  <span class="faq-question-text">Can this be done without closing the shop?</span>
+                  <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                  <p>Most of it can, by scheduling the work outside trading hours. Larger one-off jobs, such as the first archive of years of history, are planned for a quiet night with a tested rollback.</p>
+                </div>
+              </div>
+            
+          </div>
+
+        
+      <aside class="f-callout f-callout--tip blog-product-callout">
+        <span class="f-callout__label">Keeping a business-critical system running?</span>
+        <p>Our engineers stabilise, fix and extend legacy .NET, POS and in-house systems, without the risky rewrite. <a href="../solutions.html">See how we work &rarr;</a></p>
+      </aside>
+      </article>
+      
+      
+    <div id="relatedArticles" data-current-post="why-pos-system-getting-slower" data-current-tags='["POS Systems","Performance","Database","Retail"]'><section class="related-posts-section"><h2 class="related-posts-title">Continue reading</h2><div class="f-grid related-posts-grid"><a href="einvoice-b2c-consolidation-retail-guide.html" class="f-card f-card--link related-card"><img src="../images/blog/einvoice-b2c-consolidation.jpg" alt="Retail point of sale handling consolidated B2C e-invoices" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">E-Invoice for B2C: How Retailers Handle Walk-In Customers Without Issuing Thousands of Invoices</h3><p class="f-card__text">Most walk-in customers don't ask for an e-invoice—so do you really have to issue one for every sale? Here's how consolid...</p><div class="f-tags"><span class="f-tag">POS Systems</span><span class="f-tag">Retail</span></div><div class="f-card__foot related-card__foot"><span>10 min read</span><span>Read article →</span></div></a><a href="year-end-change-freeze-legacy-system.html" class="f-card f-card--link related-card"><img src="../images/blog/year-end-change-freeze-cover.svg" alt="Cover graphic of a December calendar with a padlock marking the change freeze window" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">The Year-End Change Freeze: What to Fix Before Your Busiest Month (and What to Leave Alone)</h3><p class="f-card__text">December is when your systems carry the most load and your developer is hardest to reach. A short, deliberate change fre...</p><div class="f-tags"><span class="f-tag">Retail</span></div><div class="f-card__foot related-card__foot"><span>7 min read</span><span>Read article →</span></div></a><a href="pos-vendor-wont-support-customizations.html" class="f-card f-card--link related-card"><img src="../images/blog/vendor-customizations-cover.svg" alt="Cover graphic of a standard software box with a custom module bolted on and support marked unavailable" class="related-card__img" loading="lazy"><h3 class="f-card__title related-card__title">Why Your POS/ERP Vendor Won't Support Your Customizations (And What to Do About It)</h3><p class="f-card__text">You paid for a POS or ERP system, added essential customizations, and now the vendor refuses support. This is a common t...</p><div class="f-tags"><span class="f-tag">POS Systems</span></div><div class="f-card__foot related-card__foot"><span>10 min read</span><span>Read article →</span></div></a></div></section></div>
+    </main>
+  </div>
+
+  <section class="f-section--line f-glow-bottom">
+    <div class="f-container f-cta">
+      <h2 class="f-h2">Running into this in your own system?</h2>
+      <p>Tell us what's going on. A senior engineer will reply with a written assessment, at no cost.</p>
+      <div class="f-actions">
+        <a class="f-btn f-btn--primary f-btn--glow" href="../contact.html">Book a consultation</a>
+        <a class="f-btn f-btn--secondary" href="index.html">More articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ff">
+      <div class="f-container">
+        <div class="ff__grid">
+          <div class="ff__brand">
+            <a href="../index.html" class="fh__logo"><svg class="fh__mark" viewBox="1 5 23 30" aria-hidden="true" focusable="false"><rect class="sd-b1" x="2" y="24" width="10" height="10" rx="2"/><rect class="sd-b2" x="13" y="18" width="10" height="16" rx="2"/><rect class="sd-b3" x="2" y="12" width="10" height="10" rx="2"/><rect class="sd-b4" x="13" y="6" width="10" height="10" rx="2"/></svg>SteadyDevs</a>
+            <p>Software and engineering for systems Malaysian businesses can't afford to lose.</p>
+          </div>
+          <div class="ff__col">
+            <h2>Offerings</h2>
+            <ul>
+              <li><a href="../solutions.html">Engineering services</a></li>
+              <li><a href="../einvoice.html">EInvoice Platform</a></li>
+              <li><a href="../venue-booking.html">Venue Booking</a></li>
+              <li><a href="../steadypost.html">SteadyPost</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../portfolio.html">Case studies</a></li>
+              <li><a href="../blog/index.html">Blog</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>More</h2>
+            <ul>
+              <li><a href="../pricing-terms.html">Pricing terms</a></li>
+              <li><a href="../my-account.html">My account</a></li>
+              <li><a href="https://www.linkedin.com/company/steadydevs">LinkedIn</a></li><li><a href="https://www.instagram.com/steady_devs/">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCdZSnrJHX-vrr2dq8cI8Ilw">YouTube</a></li><li><a href="https://wa.me/60195184272">WhatsApp</a></li>
+            </ul>
+          </div>
+          <div class="ff__col">
+            <h2>Free tools</h2>
+            <ul>
+              <li><a href="../e-invoice-checker.html">Do I need to e-invoice?</a></li>
+              <li><a href="../msic-code-lookup.html">MSIC code lookup</a></li>
+              <li><a href="../microsoft-end-of-support-lookup.html">End-of-support lookup</a></li>
+              <li><a href="../legacy-system-risk-scorecard.html">Risk scorecard</a></li>
+              <li><a href="../free-tools.html">All free tools &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ff__base">
+          <span>&copy; 2026 Steady Devs Solutions · SSM 202603092285</span>
+          <span>Malaysia · Singapore</span>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // Generate Table of Contents
+    function generateTableOfContents() {
+      const content = document.querySelector('.blog-content article');
+      const headings = content.querySelectorAll('h2, h3');
+      const tocList = document.getElementById('tocList');
+      const tocContainer = document.getElementById('blogToc');
+      
+      if (headings.length === 0) {
+        return;
+      }
+      
+      // Add IDs to headings
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          heading.id = `heading-${index}`;
+        }
+      });
+      
+      // Build TOC
+      let tocHTML = '';
+      headings.forEach((heading) => {
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        const id = heading.id;
+        
+        tocHTML += `
+          <li class="blog-toc-item blog-toc-item-${level}">
+            <a href="#${id}" class="blog-toc-link" data-target="${id}">${text}</a>
+          </li>
+        `;
+      });
+      
+      tocList.innerHTML = tocHTML;
+      tocContainer.style.display = 'block';
+      
+      const tocToggleBtn = document.getElementById('tocToggle');
+      if (window.innerWidth < 1100) {
+        tocToggleBtn.style.display = 'block';
+      }
+      
+      // Smooth scrolling
+      const tocLinks = tocList.querySelectorAll('.blog-toc-link');
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth < 1100) {
+              tocContainer.classList.remove('toc-visible');
+            }
+          }
+        });
+      });
+      
+      setupScrollTracking(headings);
+    }
+    
+    function setupScrollTracking(headings) {
+      const tocLinks = document.querySelectorAll('.blog-toc-link');
+      const tocContainer = document.getElementById('blogToc');
+      
+      function updateActiveLink() {
+        const scrollPosition = window.scrollY + 120;
+        let currentHeading = null;
+        
+        headings.forEach((heading) => {
+          const headingTop = heading.offsetTop;
+          if (scrollPosition >= headingTop) {
+            currentHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => link.classList.remove('active'));
+        
+        if (currentHeading) {
+          const activeLink = document.querySelector(`[data-target="${currentHeading.id}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            
+            // Auto-scroll TOC to keep active link visible
+            const tocRect = tocContainer.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            const tocScrollTop = tocContainer.scrollTop;
+            
+            // Check if active link is above visible area
+            if (linkRect.top < tocRect.top) {
+              tocContainer.scrollTop = tocScrollTop - (tocRect.top - linkRect.top) - 20;
+            }
+            // Check if active link is below visible area
+            else if (linkRect.bottom > tocRect.bottom) {
+              tocContainer.scrollTop = tocScrollTop + (linkRect.bottom - tocRect.bottom) + 20;
+            }
+          }
+        }
+      }
+      
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveLink();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      
+      updateActiveLink();
+    }
+    
+    // FAQ Toggle
+    function setupFaqToggles() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const isActive = faqItem.classList.contains('active');
+          
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+
+    navOverlay.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    
+    // Close mobile menu when a nav link is clicked
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+    
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // TOC Toggle for Mobile/Tablet
+    const tocToggleBtn = document.getElementById('tocToggle');
+    const tocContainer = document.getElementById('blogToc');
+    
+    if (tocToggleBtn) {
+      tocToggleBtn.addEventListener('click', () => {
+        tocContainer.classList.toggle('toc-visible');
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 1100 && 
+            !tocContainer.contains(e.target) && 
+            !tocToggleBtn.contains(e.target) &&
+            tocContainer.classList.contains('toc-visible')) {
+          tocContainer.classList.remove('toc-visible');
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1100) {
+          tocToggleBtn.style.display = 'none';
+          tocContainer.classList.remove('toc-visible');
+        } else if (tocContainer.style.display === 'block') {
+          tocToggleBtn.style.display = 'block';
+        }
+      });
+    }
+    
+    // Initialize
+    generateTableOfContents();
+    setupFaqToggles();
+  </script>
+  
+  <!-- Dynamic Related Posts -->
+  <script src="related-posts.js"></script>
+</body>
+</html>

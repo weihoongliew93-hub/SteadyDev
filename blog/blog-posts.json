@@ -15693,7 +15693,7 @@
       "Retail"
     ],
     "author": "SteadyDevs",
-    "published": false,
+    "published": true,
     "heroImage": "images/blog/pos-slower-cover.svg",
     "heroImageAlt": "Cover graphic of a checkout response-time chart climbing month after month",
     "content": [
