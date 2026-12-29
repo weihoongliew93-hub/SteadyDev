@@ -15831,7 +15831,7 @@
       "E-Invoice"
     ],
     "author": "SteadyDevs",
-    "published": false,
+    "published": true,
     "heroImage": "images/blog/year-rollover-cover.svg",
     "heroImageAlt": "Cover graphic of a calendar flipping from 31 December to 1 January with warning markers",
     "content": [
